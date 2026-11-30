@@ -27,6 +27,7 @@
     preview: string | null;
     show: string | null;
     target: [number, number] | null;
+    marks: [number, number][];
     tokens: KeyedTokensInfo;
   }
   interface Deck {
@@ -71,7 +72,8 @@
     const stage = el('div', { class: 'slides-stage' });
     const codePanel = el('div', { class: 'slides-code', tabindex: '0', role: 'region' });
     const pre = el('pre', { class: 'slides-pre' });
-    codePanel.append(pre);
+    const bars = el('div', { class: 'slides-bars', 'aria-hidden': 'true' });
+    codePanel.append(pre, bars); // bars after pre, so they paint above its background
     const view = el('div', { class: 'slides-view' });
     const frame = el('iframe', { class: 'slides-frame', loading: 'lazy' });
     view.append(frame);
@@ -99,6 +101,43 @@
     }
     frame.addEventListener('load', reveal);
 
+    // A bar in the gutter beside each run of new lines (marks: [first, last] token indexes per
+    // new line, from decks.mjs). Measured from where the tokens end up, so it follows word wrap;
+    // it fades in as the morph finishes (CSS) and is redrawn when the panel changes width.
+    const token = (i: number) => pre.children[i + 1] as HTMLElement | undefined;
+    function drawBars(fade: boolean) {
+      const runs: [number, number][] = [];
+      for (const [i, j] of steps[index].marks) {
+        const a = token(i);
+        const b = token(j);
+        if (!a || !b) continue;
+        const top = pre.offsetTop + a.offsetTop;
+        const bottom = pre.offsetTop + b.offsetTop + b.offsetHeight;
+        const run = runs[runs.length - 1];
+        if (run && top <= run[1] + 4) run[1] = Math.max(run[1], bottom);
+        else runs.push([top, bottom]);
+      }
+      bars.replaceChildren(
+        ...runs.map(([top, bottom]) => {
+          const bar = el('span');
+          bar.style.top = `${top}px`;
+          bar.style.height = `${bottom - top}px`;
+          return bar;
+        }),
+      );
+      if (fade) {
+        bars.classList.remove('slides-bars-in');
+        void bars.offsetWidth; // restart the fade
+      }
+      bars.classList.add('slides-bars-in');
+    }
+    let lastWidth = 0;
+    new ResizeObserver(() => {
+      if (pre.clientWidth === lastWidth) return;
+      lastWidth = pre.clientWidth;
+      drawBars(false);
+    }).observe(pre);
+
     // Scroll the code panel to the step's new lines (or its `focus` line): centred if they fit,
     // else their top in view. offsetTop is the token's place after the step, even mid-animation
     // (magic-move animates with transforms), and it follows word wrap.
@@ -106,7 +145,7 @@
       const behavior = reduceMotion.matches ? 'auto' : 'smooth';
       if (!step.target) return codePanel.scrollTo({ top: 0, behavior });
       // The renderer keeps the step's tokens, in order, right after its anchor span.
-      const [a, b] = step.target.map((i) => pre.children[i + 1] as HTMLElement | undefined);
+      const [a, b] = step.target.map(token);
       if (!a || !b) return;
       const top = pre.offsetTop + a.offsetTop;
       const bottom = pre.offsetTop + b.offsetTop + b.offsetHeight;
@@ -148,6 +187,7 @@
       root.classList.toggle('slides-code-only', !step.preview);
       prev.disabled = n === 0;
       next.disabled = n === steps.length - 1;
+      drawBars(true);
       scrollToTarget(step);
       if (announce) status.textContent = `${label}: ${step.title}. Look for: ${step.look}`;
     }

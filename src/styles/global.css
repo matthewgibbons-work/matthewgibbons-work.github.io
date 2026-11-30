@@ -651,6 +651,34 @@ main :is(p, li, dt, dd, blockquote, summary) {
   white-space: pre-wrap; /* long lines wrap (Nov 30); wrapped parts start flush left */
 }
 
+/* New code's gutter bar (Nov 30): yellow, 11:1 on the panel in dark mode, 5.3:1 in light. */
+.slides-bars {
+  position: absolute;
+  inset: 0 auto 0 0;
+  inline-size: 1rem;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.slides-bars-in {
+  opacity: 1;
+  transition: opacity 0.25s ease 0.55s; /* after the morph (650 ms) is mostly done */
+}
+
+.slides-bars span {
+  position: absolute;
+  inset-inline-start: 0.3rem;
+  inline-size: 4px;
+  background: var(--yellow);
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slides-bars-in {
+    transition: none;
+  }
+}
+
 .slides-pre .shiki-magic-move-item {
   border-radius: 2px;
   overflow-wrap: anywhere; /* a token longer than the panel (a path in quotes) breaks too */

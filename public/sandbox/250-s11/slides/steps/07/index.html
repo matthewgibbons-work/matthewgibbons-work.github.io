@@ -12,6 +12,7 @@
 <style>
   /* ============ Your CSS goes here (demo steps in the unit page) ============ */
   /* slide:css */
+  /* fold: color tokens, light and dark */
   /* Step 1: tokens on :root. Step 4: dark mode. */
   :root {
     --bg: #fffdf7;
@@ -38,7 +39,9 @@
       --on-accent: #14161f;
     }
   }
+  /* /fold */
 
+  /* fold: page rules */
   body {
     color: var(--text);
     background: var(--bg);
@@ -58,6 +61,7 @@
     outline: 3px solid var(--accent);
     outline-offset: 2px;
   }
+  /* /fold */
 
   /* Step 7: cards with a picture */
   .card {
