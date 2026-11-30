@@ -2,7 +2,7 @@
 title: "Motion and an accessibility audit"
 description: "Transitions and animations that explain rather than decorate and calm down when asked, then an audit of a page with the tools and your own hands."
 courses: [dight250]
-ready: false # true once the S12 dry run passes (PLAN.md: Build order)
+ready: false # true once the S11 dry run passes (PLAN.md: Build order)
 session: 12
 date: 2026-12-02
 ---
@@ -13,7 +13,7 @@ date: 2026-12-02
 
 ## In short
 
-Motion should help someone notice or understand something, and it calms down for anyone whose system asks for reduced motion. An audit checks every page twice: with the tools (the validator, axe, your Feedback checks) and by hand (keyboard, 200% zoom, 320px, contrast, a short screen-reader pass). For S12 you need to audit a page that looks finished and isn't, fix at least six problems, and replace its endless animation with one bit of motion that has a reason and a reduced-motion version, with an audit table of what you found.
+Motion should help someone notice or understand something, and it calms down for anyone whose system asks for reduced motion. An audit checks every page twice: with the tools (the validator, axe, your Feedback checks) and by hand (keyboard, 200% zoom, 320px, contrast, a short screen-reader pass). For S11 you need to audit a page that looks finished and isn't, fix at least six problems, and replace its endless animation with one bit of motion that has a reason and a reduced-motion version, with an audit table of what you found.
 
 ## Transitions
 
@@ -158,9 +158,9 @@ WCAG 2.2.2: it starts on its own, lasts more than five seconds, and sits next to
 
 ## Try it together
 
-Pair programming, with the whole class. I drive Copilot on the projector; you navigate. After each step you read the output with me, decide whether to keep it or revise it, and say what to ask for next. Your own run comes in studio, with S12.
+Pair programming, with the whole class. I drive Copilot on the projector; you navigate. After each step you read the output with me, decide whether to keep it or revise it, and say what to ask for next. Your own run comes in studio, with S11.
 
-We start from a copy of an S11 page in `try/s12/`:
+We start from a copy of an S10 page in `try/s11/`:
 
 ```text
 Add some fun Saturday-morning animations to this page.
@@ -175,12 +175,12 @@ Then we put it under pressure, one step at a time. Each time, the question is wh
 
 **Dig deeper:** we highlight the `@media (prefers-reduced-motion …)` rule (or, if there isn't one, an `animation` line) and run [`/dig-deeper`](/250/skills/dig-deeper/). Answer its predict question before the reveal.
 
-**On your own:** if you missed class or want another pass, copy your `sparks/s11-modern-css/` folder to `try/s12/`, run the starting prompt above, try the same pressure tests, and answer the questions in the box below.
+**On your own:** if you missed class or want another pass, copy your `sparks/s10-modern-css/` folder to `try/s11/`, run the starting prompt above, try the same pressure tests, and answer the questions in the box below.
 
 <details>
 <summary>Questions to ask your output</summary>
 
-Use these in studio on your own S12, out loud or to the agent:
+Use these in studio on your own S11, out loud or to the agent:
 
 - What is each animation for? What does it help someone notice?
 - With reduced motion switched on, what still moves, and which rule stops the rest?

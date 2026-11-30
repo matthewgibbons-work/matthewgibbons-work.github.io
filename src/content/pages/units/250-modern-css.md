@@ -18,7 +18,7 @@ sticky_assignments: true # experiment 6, kept Nov 13 (PLAN.md, "Experiments")
 - **Check every pair again in dark mode.** A color that passes on cream can fail badly on near-black.
 - **Never remove focus without a replacement.** `:focus-visible` draws the keyboard's cursor your way, at least 3:1 in both modes.
 - **`:has()` selects an element by what it contains:** `.card:has(img)` is the card, not the image. Nesting with `&` keeps a component's rules together; keep it one level deep.
-- **Today's Spark puts it to work.** S11 is a new page for reading at night, with tokens, a dark mode that passes contrast, visible focus, and a `:has()` rule.
+- **Today's Spark puts it to work.** S10 is a new page for reading at night, with tokens, a dark mode that passes contrast, visible focus, and a `:has()` rule.
 
 </details>
 

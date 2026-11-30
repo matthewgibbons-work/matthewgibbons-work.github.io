@@ -6,6 +6,8 @@
 #   The landing page links the topic once that page is published, so it's safe to add early.
 # session (the session number, 1-14, this topic is taught in; optional; Oct 21).
 #   The site's schedule page joins it to the course calendar for dates. The Open lab has none.
+# spark: false (this session has no Spark; optional; Nov 30). Spark numbers skip it, so
+#   session 10 has none and session 11's Spark is S10.
 - name: Onboarding and Spark 1
   session: 1
   summary: Set up your repo for the new system, with the agent walking you through it one step at a time.
@@ -52,7 +54,8 @@
 - name: Multimedia and positioning
   session: 10
   unit: multimedia
-  summary: Fix a clip page with a captioned video that waits for you, a badge on its own card, and an icon link a screen reader can name.
+  spark: false
+  summary: Video that waits for you and has captions, images described for people who can't see them, and positioning that keeps a badge on its own card.
 - name: Modern CSS
   session: 11
   unit: modern-css

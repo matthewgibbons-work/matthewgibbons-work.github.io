@@ -2,7 +2,7 @@
 title: "Bridge to DIGHT 340"
 description: "A first look at JavaScript: a script that listens for an event and changes the page, checked the same way as everything else."
 courses: [dight250]
-ready: false # true once the S14 dry run passes (PLAN.md: Build order)
+ready: false # true once the S13 dry run passes (PLAN.md: Build order)
 session: 14
 date: 2026-12-09
 ---
@@ -13,13 +13,13 @@ date: 2026-12-09
 
 ## In short
 
-HTML is the content, CSS is the look, and JavaScript is the behavior: a script finds an element, listens for an event, and changes the page in response. Everything you've checked all term still applies, so a button has to be a real `<button>` that works from the keyboard and tells screen readers its state. For S14 you need one `.js` file loaded with `defer`, a real `<button>` per episode whose `aria-pressed` flips between `"false"` and `"true"`, the state shown in more than color, and no console errors.
+HTML is the content, CSS is the look, and JavaScript is the behavior: a script finds an element, listens for an event, and changes the page in response. Everything you've checked all term still applies, so a button has to be a real `<button>` that works from the keyboard and tells screen readers its state. For S13 you need one `.js` file loaded with `defer`, a real `<button>` per episode whose `aria-pressed` flips between `"false"` and `"true"`, the state shown in more than color, and no console errors.
 
 ## Where JavaScript fits
 
 All term, `AGENTS.md` has kept JavaScript out of your repo, and you've done a lot without it: `<details>` that opens and closes, forms the browser checks, dark mode, layouts that respond to the screen. Use HTML and CSS first. Reach for a script when the page has to *remember* or *react* in a way they can't, like marking an episode as watched.
 
-This session is the one exception, written into `AGENTS.md` all term: plain JavaScript, no libraries, only in `sparks/s14-bridge/`.
+This session is the one exception, written into `AGENTS.md` all term: plain JavaScript, no libraries, only in `sparks/s13-bridge/`.
 
 A script lives in its own file, loaded from the HTML with `defer`, so it waits until the page's HTML has been read:
 
@@ -140,9 +140,9 @@ No. A `<div>` isn't in the Tab order, so they can't reach it, and Enter and Spac
 
 ## Try it together
 
-Pair programming, with the whole class. I drive Copilot on the projector; you navigate. After each step you read the output with me, decide whether to keep it or revise it, and say what to ask for next. Your own run comes in studio, with S14.
+Pair programming, with the whole class. I drive Copilot on the projector; you navigate. After each step you read the output with me, decide whether to keep it or revise it, and say what to ask for next. Your own run comes in studio, with S13.
 
-JavaScript is allowed only in `sparks/s14-bridge/`, so we start from a copy of an S02 Episode Guide in `sparks/s14-bridge/try/` (your `.gitignore` keeps any folder called `try` out of your commits):
+JavaScript is allowed only in `sparks/s13-bridge/`, so we start from a copy of an S02 Episode Guide in `sparks/s13-bridge/try/` (your `.gitignore` keeps any folder called `try` out of your commits):
 
 ```text
 Add a button that shows and hides the episode summaries, using JavaScript.
@@ -157,12 +157,12 @@ Then we put it under pressure, one step at a time. Each time, the question is wh
 
 **Dig deeper:** we highlight the `addEventListener` line and run [`/dig-deeper`](/250/skills/dig-deeper/). We ask what each part of it means. Answer its predict question before the reveal.
 
-**On your own:** if you missed class or want another pass, copy your `sparks/s02-episode-guide-rerun/` folder to `sparks/s14-bridge/try/`, run the starting prompt above, try the same pressure tests, and answer the questions in the box below.
+**On your own:** if you missed class or want another pass, copy your `sparks/s02-episode-guide-rerun/` folder to `sparks/s13-bridge/try/`, run the starting prompt above, try the same pressure tests, and answer the questions in the box below.
 
 <details>
 <summary>Questions to ask your output</summary>
 
-Use these in studio on your own S14, out loud or to the agent:
+Use these in studio on your own S13, out loud or to the agent:
 
 - Which element does the script listen to, and for which event?
 - Is it a real `<button>`? What happens with Tab, then Enter, then Space?

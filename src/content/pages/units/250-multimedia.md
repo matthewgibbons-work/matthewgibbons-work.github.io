@@ -2,10 +2,10 @@
 title: "Multimedia and positioning"
 description: "Images, video, and audio that work for people who can't see or hear them, plus positioning and visually hidden text."
 courses: [dight250]
-ready: true # published Nov 23 without its Spark (S10 dropped for Thanksgiving week; PLAN.md Decision log)
+ready: true # published Nov 23 with no Spark (dropped for Thanksgiving week; PLAN.md Decision log)
 session: 10
 date: 2026-11-23
-sticky_assignments: false # S10 dropped Nov 23, so no Spark to pin (PLAN.md Decision log)
+sticky_assignments: false # no Spark this session, so nothing to pin (PLAN.md Decision log)
 ---
 
 # Multimedia and positioning

@@ -47,6 +47,16 @@ The same problems also show as yellow **annotations** above the Summary, each on
 
 Newest first. Each entry says what changed and how to check it worked.
 
+### Nov 30: the bridge folder is `sparks/s13-bridge/`
+
+**What's new:** the Sparks after S09 were renumbered (there was no Spark in session 10), so the Dec 9 bridge Spark is now S13. `AGENTS.md` now allows JavaScript only in `sparks/s13-bridge/`. Nothing else changed.
+
+**Check it worked:**
+
+- `.course-kit-version` at the root of your repo holds `2026-11-30`.
+- Open `AGENTS.md`: it names `sparks/s13-bridge/`, not `sparks/s14-bridge/`.
+- Run `/update-kit` again: it says your kit is up to date.
+
 ### Nov 4: `/update-kit`, and `try/` is scratch
 
 **What's new:** the [`/update-kit`](/250/skills/update-kit/) skill, so later updates never need a download. `AGENTS.md` now says `try/` is a scratch folder: no `NOTES.md`, no hub link, never committed.

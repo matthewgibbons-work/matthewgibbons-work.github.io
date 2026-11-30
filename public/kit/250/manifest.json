@@ -13,6 +13,18 @@
         "AGENTS.md": "88888d18e56b339a6ace30e1eaea132d5f17285813fadfcc2c307b3745b865ab"
       },
       "notes": "In GitHub Desktop, commit \"Update course kit for Nov 4\" and push."
+    },
+    {
+      "version": "2026-11-30",
+      "files": {
+        ".github/skills/check/SKILL.md": "5ae32b861706f716a9754fddd6c62b8714d49e2a40b96b16422f7f50362ffefc",
+        ".github/skills/dig-deeper/SKILL.md": "fd9a066fde145890d07b4bef88ad87e8696f6c7506f198e6b8b4b19c41d3bccc",
+        ".github/skills/update-kit/SKILL.md": "06338bb6c7e54ddb573909f83bfebdd5f03e58be593b5b876e72eacc71f5b10a",
+        ".github/workflows/feedback.yml": "8f623d0021c1a137e6efe7458c51a3777b8a8f3b8b0c8ada444612bd9fd9a7bf",
+        ".gitignore": "8593f7eb11a2dc6055ba06cf93d2681fc22fe7182680133375098bb3fb9d35a2",
+        "AGENTS.md": "45552342303b27f57fa8e1501d9928d18499f40c28a4a5e18fd0549f1f63e6de"
+      },
+      "notes": "In GitHub Desktop, commit \"Update course kit for Nov 30\" and push. The bridge Spark's folder is now sparks/s13-bridge/."
     }
   ],
   "known": {
@@ -32,7 +44,8 @@
       "8593f7eb11a2dc6055ba06cf93d2681fc22fe7182680133375098bb3fb9d35a2"
     ],
     "AGENTS.md": [
-      "88888d18e56b339a6ace30e1eaea132d5f17285813fadfcc2c307b3745b865ab"
+      "88888d18e56b339a6ace30e1eaea132d5f17285813fadfcc2c307b3745b865ab",
+      "45552342303b27f57fa8e1501d9928d18499f40c28a4a5e18fd0549f1f63e6de"
     ]
   }
 }

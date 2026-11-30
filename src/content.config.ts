@@ -64,6 +64,8 @@ const topics = defineCollection({
       session: z.number().int().min(1).optional(),
       /** Slug of this topic's unit page (units/NNN-<slug>.md); linked once it's published. */
       unit: z.string().regex(/^[a-z0-9-]+$/).optional(),
+      /** false when this session has no Spark (250 session 10, dropped Nov 23). Spark numbers skip it. */
+      spark: z.boolean().optional(),
     }),
   ),
 });

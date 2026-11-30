@@ -4,7 +4,7 @@
 // with no `session` yet is listed without a date, not dropped.
 //
 // Only published pages link (src/lib/published.ts). An unpublished item shows its title
-// (the topic name for a unit, "S05" for a Spark, "P2 · Box model + Flexbox" for a Prototype)
+// (the topic name for a unit, "S05" for a Spark (numbered by Spark, not session), "P2 · Box model + Flexbox" for a Prototype)
 // and "Coming Mon Nov 2", with no link. Titles of draft pages are never read, so nothing
 // from a draft reaches a production build.
 
@@ -50,6 +50,8 @@ interface Topic {
   prototype?: string;
   session?: number;
   unit?: string;
+  /** false when the session has no Spark. */
+  spark?: boolean;
 }
 
 /** The course's topics in teaching order, with the unit and Spark pages that are shown for each. */
@@ -91,17 +93,21 @@ export async function unitItems(course: Course): Promise<Item[]> {
     });
 }
 
-/** Sparks: one per session, in order. Session 1's Spark is Spark 1. */
+/**
+ * Sparks: one per session, in order. Session 1's Spark is Spark 1. A session marked
+ * `spark: false` has none, and the numbers close up after it (250: session 11's Spark is S10,
+ * Nov 30), so an unpublished Spark's label counts Sparks, not sessions.
+ */
 export async function sparkItems(course: Course): Promise<Item[]> {
   const rows = await topicRows(course);
   return rows
-    .filter(({ topic }) => topic.session)
-    .map(({ topic, date, spark, spark1, spark1Title }) => {
+    .filter(({ topic }) => topic.session && topic.spark !== false)
+    .map(({ topic, date, spark, spark1, spark1Title }, i) => {
       const session = topic.session!;
       if (spark1) return { title: spark1Title ?? 'S01', href: spark1, session, date, note: topic.name };
       const due = spark?.data.due ? `Due ${fmtDay(spark.data.due)}` : undefined;
       return {
-        title: spark ? spark.data.title : `S${pad(session)}`,
+        title: spark ? spark.data.title : `S${pad(i + 1)}`,
         href: spark ? pageHref(spark) : undefined,
         coming: spark ? undefined : comingLabel(date),
         session,

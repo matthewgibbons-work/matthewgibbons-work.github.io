@@ -67,7 +67,7 @@ A suggested pace, one step at a time, alongside each week's Spark. They're not g
 | **Mon Nov 23** | 1. Intent brief | `final-project/INTENT.md` has all seven headings above, in your words. |
 | **Mon Nov 30** | 2. The shell is live | All five pages exist with the shared nav and one CSS file, your hub links to `final-project/`, and the home page has your definition draft and two sources. P4 is in. |
 | **Wed Dec 2** | 3. Examples drafted | Each example page has its overview, a first draft of your analysis with a specific from your own time in the project, credited media, and its links. |
-| **Mon Dec 7** | 4. Reflections, and an audit | The reflections page is drafted, and you've run S12's audit (validator, axe, keyboard, 320px, 200% zoom) on every page and fixed what it found. |
+| **Mon Dec 7** | 4. Reflections, and an audit | The reflections page is drafted, and you've run S11's audit (validator, axe, keyboard, 320px, 200% zoom) on every page and fixed what it found. |
 | **Wed Dec 9** | 5. Checked | [`/check`](/250/skills/check/) `final-project` passes with the "done" list below and your own, and `final-project/NOTES.md` has every section. |
 | **Sat Dec 12** | Due, 11:59 pm | Links in Learning Suite. The open lab that day is for final help. |
 
