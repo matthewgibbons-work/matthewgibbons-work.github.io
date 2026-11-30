@@ -22,6 +22,7 @@ steps:
     region: css
     lang: css
     show: ".tonight"
+    focus: ".tonight"
     title: The lime test
     look: Change --accent to lime for a moment. The links, the header line, and the show names turn lime. The "Starts soon" badge stays dark red, so it has a color typed in.
   - step: 3
@@ -29,6 +30,7 @@ steps:
     region: css
     lang: css
     show: ".tonight"
+    focus: ".tonight"
     title: The leftover, fixed
     look: The badge uses var(--accent) now, and --accent is back to #8a1c1c. Changing the accent is one line.
   - step: 4

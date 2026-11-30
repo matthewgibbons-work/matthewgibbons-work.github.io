@@ -26,7 +26,7 @@
     region: string;
     preview: string | null;
     show: string | null;
-    focus: number;
+    target: [number, number] | null;
     tokens: KeyedTokensInfo;
   }
   interface Deck {
@@ -74,12 +74,12 @@
     codePanel.append(pre);
     const view = el('div', { class: 'slides-view' });
     const frame = el('iframe', { class: 'slides-frame', loading: 'lazy' });
-    const none = el('p', { class: 'slides-none', hidden: '' }, 'No preview for this step.');
-    view.append(frame, none);
+    view.append(frame);
     stage.append(codePanel, view);
+    const none = el('p', { class: 'slides-none', hidden: '' }, 'No preview for this step.');
     const look = el('p', { class: 'slides-look' });
     const status = el('p', { class: 'visually-hidden', role: 'status' });
-    root.append(bar, title, stage, look, status);
+    root.append(bar, title, none, stage, look, status);
     holder.replaceChildren(root);
 
     const renderer = new MagicMoveRenderer(pre, { duration: 650, stagger: 0 });
@@ -99,7 +99,22 @@
     }
     frame.addEventListener('load', reveal);
 
-    const lineHeight = () => parseFloat(getComputedStyle(pre).lineHeight) || 24;
+    // Scroll the code panel to the step's new lines (or its `focus` line): centred if they fit,
+    // else their top in view. offsetTop is the token's place after the step, even mid-animation
+    // (magic-move animates with transforms), and it follows word wrap.
+    function scrollToTarget(step: Step) {
+      const behavior = reduceMotion.matches ? 'auto' : 'smooth';
+      if (!step.target) return codePanel.scrollTo({ top: 0, behavior });
+      // The renderer keeps the step's tokens, in order, right after its anchor span.
+      const [a, b] = step.target.map((i) => pre.children[i + 1] as HTMLElement | undefined);
+      if (!a || !b) return;
+      const top = pre.offsetTop + a.offsetTop;
+      const bottom = pre.offsetTop + b.offsetTop + b.offsetHeight;
+      const room = codePanel.clientHeight;
+      const span = bottom - top;
+      const y = span < room - 32 ? top - (room - span) / 2 : top - 16;
+      codePanel.scrollTo({ top: Math.max(0, y), behavior });
+    }
 
     function show(n: number, announce: boolean) {
       const step = steps[n];
@@ -130,12 +145,10 @@
         frame.hidden = true;
         none.hidden = false;
       }
+      root.classList.toggle('slides-code-only', !step.preview);
       prev.disabled = n === 0;
       next.disabled = n === steps.length - 1;
-      codePanel.scrollTo({
-        top: Math.max(0, (step.focus - 2) * lineHeight()),
-        behavior: reduceMotion.matches ? 'auto' : 'smooth',
-      });
+      scrollToTarget(step);
       if (announce) status.textContent = `${label}: ${step.title}. Look for: ${step.look}`;
     }
 

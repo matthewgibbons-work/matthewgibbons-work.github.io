@@ -545,6 +545,20 @@ main :is(p, li, dt, dd, blockquote, summary) {
   --code-token-inserted: var(--green);
   --code-token-deleted: var(--red);
   --code-token-changed: var(--blue);
+  /* New code on a slide (Nov 30): a highlighter tint behind the tokens. Every token colour
+     keeps 4.5:1 on it (dark 4.67–11.2:1, light 4.54–16.9:1; --red, used only for deletions, is
+     the one exception). */
+  --code-new: #2d2f40;
+}
+
+:root[data-theme='light'] {
+  --code-new: #fff3c8;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    --code-new: #fff3c8;
+  }
 }
 
 .slides {
@@ -628,11 +642,18 @@ main :is(p, li, dt, dd, blockquote, summary) {
 }
 
 .slides-pre {
+  position: relative; /* the tokens' offsetParent, for scrolling to new code */
   margin: 0;
   padding: 1rem;
   border: 0;
   line-height: 1.5;
   overflow: visible;
+  white-space: pre-wrap; /* long lines wrap (Nov 30); wrapped parts start flush left */
+}
+
+.slides-pre .shiki-magic-move-item {
+  border-radius: 2px;
+  overflow-wrap: anywhere; /* a token longer than the panel (a path in quotes) breaks too */
 }
 
 .slides-view {
@@ -656,9 +677,19 @@ main :is(p, li, dt, dd, blockquote, summary) {
 }
 
 .slides-none {
-  margin: 0;
-  padding: 1rem;
-  color: #3d4560;
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+}
+
+/* A step with no preview (preview: false): the code takes the full width. */
+.slides-code-only .slides-view {
+  display: none;
+}
+
+@media (min-width: 60rem) {
+  .slides-code-only .slides-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .slides-look {
@@ -677,6 +708,10 @@ main :is(p, li, dt, dd, blockquote, summary) {
 .slides:fullscreen .slides-stage {
   flex: 1;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.slides-code-only:fullscreen .slides-stage {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .slides:fullscreen .slides-code {
