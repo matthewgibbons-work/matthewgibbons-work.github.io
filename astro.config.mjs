@@ -1,5 +1,29 @@
 // @ts-check
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
+
+// Dev only: serve a folder's index.html under /sandbox/, as Pages and `astro preview` do.
+// Without it, a link inside a 340 code-slide preview (…/preview/02/berries/pecha/) gets the
+// site's 404 page in `npm run dev`. The build never runs this; production is unchanged.
+const publicDir = fileURLToPath(new URL('./public/', import.meta.url));
+const sandboxFolderIndex = {
+  name: 'sandbox-folder-index',
+  apply: /** @type {const} */ ('serve'),
+  /** @param {import('vite').ViteDevServer} server */
+  configureServer(server) {
+    server.middlewares.use((req, _res, next) => {
+      const [path, query] = (req.url ?? '').split('?');
+      if (path.startsWith('/sandbox/') && path.endsWith('/')) {
+        const file = decodeURIComponent(path) + 'index.html';
+        if (!file.includes('..') && existsSync(publicDir + file.slice(1))) {
+          req.url = file + (query ? `?${query}` : '');
+        }
+      }
+      next();
+    });
+  },
+};
 
 // User site: served from the root, so no `base`.
 // Root-relative links (/downloads/…, /250/…) work as written.
@@ -13,6 +37,7 @@ export default defineConfig({
   // Keep source whitespace: compression drops the space before an inline tag
   // that starts a new line ("Write it\n<em>before</em>" → "Write it<em>before</em>").
   compressHTML: false,
+  vite: { plugins: [sandboxFolderIndex] },
   // Prompts became skills (Oct 19): /prompts/ URLs move to /skills/. The Start prompt
   // lives only on Spark 1 now, so its old URLs go there.
   redirects: {
