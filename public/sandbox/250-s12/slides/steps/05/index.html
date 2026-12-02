@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toy library sandbox · DIGHT 250</title>
+<!--
+  Code slides step 05 for the Motion and audit unit (250, session 12): the whole page after demo step 5. The slide shows the region between the slide: markers.
+-->
+<style>
+  /* slide:css */
+  /* fold: page layout and colors */
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    color: #1f2430;
+    background: #fffdf7;
+  }
+
+  header {
+    padding: 0.75rem 1rem;
+    color: #ffffff;
+    background: #1d4e89;
+  }
+
+  header p {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  main {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+
+  .toys {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .toy {
+    display: block;
+    padding: 1rem;
+    border: 2px solid #1d4e89;
+    border-radius: 0.5rem;
+    color: inherit;
+    text-decoration: none;
+    background: #ffffff;
+  }
+
+  .toy h2 {
+    margin: 0;
+    color: #1d4e89;
+  }
+
+  .toy p {
+    margin: 0.25rem 0 0;
+  }
+
+  .new {
+    display: inline-block;
+    padding: 0 0.6rem;
+    border-radius: 1rem;
+    font-size: 1rem;
+    vertical-align: middle;
+    color: #ffffff;
+    background: #b3261e;
+  }
+  /* /fold */
+
+  /* The cards, so you can tell which one you're on: no movement needed */
+  .toy:hover,
+  .toy:focus-visible {
+    box-shadow: 0 4px 0 #1d4e89;
+  }
+
+  .toy:focus-visible {
+    outline: 3px solid #b3261e;
+    outline-offset: 3px;
+  }
+
+  /* Movement only for people who haven't asked to reduce it */
+  @keyframes pop-in {
+    from { opacity: 0; transform: scale(0.6); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .new {
+      animation: pop-in 300ms ease-out;
+    }
+
+    .toy {
+      transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+    }
+
+    .toy:hover,
+    .toy:focus-visible {
+      transform: translateY(-4px);
+    }
+  }
+
+  /* Reduce isn't none: a quick fade still says "new" */
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .new {
+      animation: fade-in 200ms ease-out;
+    }
+  }
+  /* /slide:css */
+</style>
+</head>
+<body>
+<header>
+  <p>Maple Street Toy Library</p>
+</header>
+<main>
+  <h1>New this week <span class="new">New</span></h1>
+  <p>Three toys arrived on Saturday. Borrow any of them for two weeks with your library card.</p>
+  <ul class="toys">
+    <li>
+      <a class="toy" href="#marble-run">
+        <h2>Marble run</h2>
+        <p>Ages 5 and up · 60 pieces</p>
+      </a>
+    </li>
+    <li>
+      <a class="toy" href="#puppet-theatre">
+        <h2>Puppet theatre</h2>
+        <p>Ages 3 and up · folds flat</p>
+      </a>
+    </li>
+    <li>
+      <a class="toy" href="#star-projector">
+        <h2>Star projector</h2>
+        <p>Ages 6 and up · batteries included</p>
+      </a>
+    </li>
+  </ul>
+
+  <h2 id="marble-run">Marble run</h2>
+  <p>Sixty clear pieces that click together into tracks, funnels, and a spiral. Back on the shelf Dec 12.</p>
+  <h2 id="puppet-theatre">Puppet theatre</h2>
+  <p>A wooden stage with a curtain and four hand puppets. On the shelf now.</p>
+  <h2 id="star-projector">Star projector</h2>
+  <p>Turns a bedroom ceiling into the night sky, with three star maps. Back on the shelf Dec 9.</p>
+</main>
+</body>
+</html>

@@ -2,18 +2,26 @@
 title: "Motion and an accessibility audit"
 description: "Transitions and animations that explain rather than decorate and calm down when asked, then an audit of a page with the tools and your own hands."
 courses: [dight250]
-ready: false # true once the S11 dry run passes (PLAN.md: Build order)
+ready: true # model build passed Dec 1
 session: 12
 date: 2026-12-02
+sticky_assignments: true # experiment 6, kept Nov 13 (PLAN.md, "Experiments")
 ---
 
 # Motion and an accessibility audit
 
-**The big idea:** motion should explain, not decorate, and it calms down for people who ask. Then audit a page: the tools find some of the problems, and your own hands find the rest.
+<details>
+<summary>Key takeaways</summary>
 
-## In short
+- **Motion should explain, not decorate.** Use it to help someone notice or understand something, like what's new or which card they're on.
+- **Keep it short, and move things with `transform` and `opacity`.** 100–300ms; animating `width`, `height`, `padding`, or `margin` shoves the text around it.
+- **Nothing loops forever or flashes.** Motion that lasts more than five seconds needs a way to pause it (WCAG 2.2.2), so avoid `infinite`.
+- **Hover and focus go together.** Whatever happens on `:hover` also happens on `:focus-visible`, and focus is always visible.
+- **Add movement inside `@media (prefers-reduced-motion: no-preference)`,** so anyone who asks for less gets less. Reduce isn't none: a quick fade is fine.
+- **An audit is the tools plus your hands.** The validator and axe find some problems; the keyboard, 200% zoom, 320px, contrast checks, and a screen reader find the rest.
+- **Today's Spark puts it to work.** S11 audits a page that looks finished and isn't, fixes at least six problems, and replaces its endless animation with one bit of motion that has a reason.
 
-Motion should help someone notice or understand something, and it calms down for anyone whose system asks for reduced motion. An audit checks every page twice: with the tools (the validator, axe, your Feedback checks) and by hand (keyboard, 200% zoom, 320px, contrast, a short screen-reader pass). For S11 you need to audit a page that looks finished and isn't, fix at least six problems, and replace its endless animation with one bit of motion that has a reason and a reduced-motion version, with an audit table of what you found.
+</details>
 
 ## Transitions
 
@@ -64,7 +72,7 @@ Some people get dizzy, nauseous, or distracted from movement on screen, especial
 }
 ```
 
-"Reduce" doesn't have to mean "none": a quick fade instead of a slide is usually fine. Test it in DevTools → **Rendering** → **Emulate CSS media feature prefers-reduced-motion**.
+"Reduce" doesn't have to mean "none": a quick fade instead of a slide is usually fine, and a short color change on hover isn't movement at all, so it can stay. Test it in DevTools → **Rendering** → **Emulate CSS media feature prefers-reduced-motion**.
 
 ## The audit
 
@@ -133,67 +141,126 @@ Your Feedback checks run the validator and axe on every push. Automated tools ar
 <figcaption>Each check finds different problems. The automatic two run on every push; the rest need your hands, ears, and judgment.</figcaption>
 </figure>
 
-## Predict, then reveal
+## At a glance
+
+The properties and rules on this page in one place.
+
+| Property or rule | Goes on | Example | What it does |
+| --- | --- | --- | --- |
+| `transition` | the element that changes | `transition: transform 150ms ease-out;` | Animates a change between two states (like hover), over the time you give it |
+| `transform` | any element | `transform: translateY(-4px);` | Moves, scales, or rotates it without moving anything around it |
+| `opacity` | any element | `opacity: 0;` | See-through (0) to solid (1); fades are made of it |
+| `@keyframes` | its own rule | `@keyframes pop-in { from { … } to { … } }` | A named sequence of steps |
+| `animation` | the element that moves | `animation: pop-in 300ms ease-out;` | Plays a `@keyframes` sequence: once, unless you say otherwise |
+| `infinite` | in `animation` | `animation: wobble 0.6s infinite;` | Plays it forever. **Avoid it:** over five seconds needs a pause (WCAG 2.2.2) |
+| `:hover`, `:focus-visible` | together, in one rule | `.toy:hover, .toy:focus-visible { … }` | The same effect for the mouse and the keyboard |
+| `@media (prefers-reduced-motion: no-preference)` | around your motion | `@media (prefers-reduced-motion: no-preference) { .new { animation: … } }` | Motion only for people who haven't asked to reduce it |
+| `@media (prefers-reduced-motion: reduce)` | around a calmer version | `@media (prefers-reduced-motion: reduce) { .new { animation: fade-in 200ms; } }` | What people who asked for less get instead: a fade, or nothing |
+| DevTools → Rendering | the browser | Emulate CSS media feature `prefers-reduced-motion` | Test reduced motion without changing your computer's settings |
+
+## Live demo
+
+The whole class, one page: I change the CSS, you call what happens next. The sandbox is the Maple Street Toy Library's "New this week" page, for families picking something to borrow. Its New badge wobbles forever; hover a card and it grows over a whole second, shoving its words and the row below it around; and `a:focus { outline: none; }` hides where the keyboard is. [Open the Toy library sandbox](/sandbox/250-s12/index.html) in your browser, or <a href="/sandbox/250-s12/index.html" download="toy-library.html">download it</a> to edit your own copy in VS Code (it's one file, with its CSS in the `<style>`). The slides fold the page's layout and colors, which never change, so you see only the motion. A slide's preview doesn't follow your reduced-motion setting; in your copy, use DevTools → **Rendering** → **Emulate CSS media feature prefers-reduced-motion**.
+
+<div data-slides="250-s12"><p>The slides need JavaScript. Every step is in the demo script below.</p></div>
 
 <details>
-<summary>A reader has reduced motion turned on. Does your 150ms color fade on link hover have to go?</summary>
+<summary>Demo script</summary>
 
-No. A color change isn't movement, and it's brief. Reduced motion is about things that slide, zoom, spin, bounce, or scroll on their own. Keep the fade; calm the slide-in.
+Each step changes the motion rules at the end of the `<style>`, and says what to look for.
+
+1. **Motion that decorates.** The badge has `animation: wobble 0.6s ease-in-out infinite;`, and the cards have `transition: padding 1s;` with `.toy:hover { padding: 1.5rem; }`. Hover a card: it swells slowly, its words move, and the row below shifts. Press Tab: no outline anywhere, because of `a:focus { outline: none; }`.
+
+2. **Once, with a reason.** Replace the wobble with a pop-in that plays once:
+
+   ```css
+   @keyframes pop-in {
+     from { opacity: 0; transform: scale(0.6); }
+     to { opacity: 1; transform: scale(1); }
+   }
+
+   .new {
+     animation: pop-in 300ms ease-out;
+   }
+   ```
+
+   Reload: the badge pops in to say "this is new", then stays still.
+
+3. **Move it with `transform`, quickly.**
+
+   ```css
+   .toy {
+     transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+   }
+
+   .toy:hover {
+     transform: translateY(-4px);
+     box-shadow: 0 4px 0 #1d4e89;
+   }
+   ```
+
+   The card lifts 4px and nothing around it moves.
+
+4. **Focus gets it too.** Make the rule `.toy:hover, .toy:focus-visible`, delete `a:focus { outline: none; }`, and add:
+
+   ```css
+   .toy:focus-visible {
+     outline: 3px solid #b3261e;
+     outline-offset: 3px;
+   }
+   ```
+
+   Press Tab: each card lifts as it gets focus, with an outline you can see.
+
+5. **Only for people who haven't asked to reduce it.** The shadow and outline stay where they are. The movement goes inside the media query:
+
+   ```css
+   @media (prefers-reduced-motion: no-preference) {
+     .new {
+       animation: pop-in 300ms ease-out;
+     }
+
+     .toy {
+       transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+     }
+
+     .toy:hover,
+     .toy:focus-visible {
+       transform: translateY(-4px);
+     }
+   }
+   ```
+
+   In DevTools → Rendering, emulate `prefers-reduced-motion: reduce`: the badge appears without popping, and a hovered card gets its shadow without lifting.
+
+6. **Reduce isn't none.** A calmer version for people who asked for less:
+
+   ```css
+   @keyframes fade-in {
+     from { opacity: 0; }
+     to { opacity: 1; }
+   }
+
+   @media (prefers-reduced-motion: reduce) {
+     .new {
+       animation: fade-in 200ms ease-out;
+     }
+   }
+   ```
+
+   With reduce emulated, reload: the badge fades in. A fade isn't movement, and it still says "new".
 
 </details>
 
-<details>
-<summary>Axe and the validator both pass on every page. Is the site accessible?</summary>
+**On your own:** in your copy of the sandbox (a few minutes each):
 
-Not necessarily. Automated tools find only a minority of problems. They pass `alt="image"`, a nav you can't reach in a sensible order, a form whose error says nothing useful, and a page that makes no sense read aloud. A pass means "no problems a machine can see," which is where the audit starts, not where it ends.
-
-</details>
-
-<details>
-<summary>The site's logo spins forever. Which rule does it break, and what's the fix?</summary>
-
-WCAG 2.2.2: it starts on its own, lasts more than five seconds, and sits next to other content, with no way to pause it. Spin it once when the page loads (only for people who haven't asked for reduced motion), or only on hover and focus.
-
-</details>
-
-## Try it together
-
-Pair programming, with the whole class. I drive Copilot on the projector; you navigate. After each step you read the output with me, decide whether to keep it or revise it, and say what to ask for next. Your own run comes in studio, with S11.
-
-We start from a copy of an S10 page in `try/s11/`:
-
-```text
-Add some fun Saturday-morning animations to this page.
-```
-
-Then we put it under pressure, one step at a time. Each time, the question is what *our* code does, and which line does it:
-
-- DevTools → **Rendering** → emulate `prefers-reduced-motion: reduce`. Does the motion stop or calm down?
-- Does anything loop forever, or flash?
-- Does every hover effect also happen on keyboard focus?
-- While it moves, can you still read everything? Does any text jump around?
-
-**Dig deeper:** we highlight the `@media (prefers-reduced-motion …)` rule (or, if there isn't one, an `animation` line) and run [`/dig-deeper`](/250/skills/dig-deeper/). Answer its predict question before the reveal.
-
-**On your own:** if you missed class or want another pass, copy your `sparks/s10-modern-css/` folder to `try/s11/`, run the starting prompt above, try the same pressure tests, and answer the questions in the box below.
-
-<details>
-<summary>Questions to ask your output</summary>
-
-Use these in studio on your own S11, out loud or to the agent:
-
-- What is each animation for? What does it help someone notice?
-- With reduced motion switched on, what still moves, and which rule stops the rest?
-- Does anything loop forever, or flash?
-- Which hover effects also happen on keyboard focus?
-- Which property is animated, and does the text around it move?
-
-**Watch for:** bouncing, wobbling, or spinning with `infinite`, and nothing to stop it; no `prefers-reduced-motion` at all, or a rule that only shortens the motion a little; effects on `:hover` only, never on `:focus-visible`; `width`, `height`, or `margin` animated, so the text around them jumps; a JavaScript scroll effect, out of scope here.
-
-</details>
+- Change the card transition to `1s`, then `50ms`. Hover back and forth across all three cards. Which feels slow by the third card, and which can you barely see?
+- Give the badge `animation-iteration-count: 3;` inside the `no-preference` block. Is that still a problem for WCAG 2.2.2? Why, or why not?
+- Make a hovered or focused card's border change color with a 150ms transition, outside the media query. Should it stop for reduced motion?
 
 ## Links
 
 - MDN: [Using CSS transitions](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions/Using), [`transition`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transition), [Using CSS animations](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using), [`@keyframes`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@keyframes), [`transform`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform), [`prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)
 - WCAG: [Understanding 2.2.2 Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html), [Understanding 2.3.1 Three Flashes or Below Threshold](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html), [Understanding 2.3.3 Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html)
 - Auditing: [W3C Easy Checks](https://www.w3.org/WAI/test-evaluate/preliminary/), [WebAIM: Using VoiceOver](https://webaim.org/articles/voiceover/), [WebAIM WCAG checklist](https://webaim.org/standards/wcag/checklist), [Chrome DevTools: emulate CSS media features](https://developer.chrome.com/docs/devtools/rendering/emulate-css)
+- Dig deeper: highlight the `@media (prefers-reduced-motion: no-preference)` rule in your copy of the sandbox and run [`/dig-deeper`](/250/skills/dig-deeper/). Answer its predict question before the reveal.

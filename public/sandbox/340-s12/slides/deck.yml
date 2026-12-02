@@ -1,0 +1,65 @@
+# Code slides for the 340 Astro islands Live demo (session 10 experiment 1, kept Nov 25).
+# The Berry guide from the S10 and S11 demos gets two islands: a cure picker fed by the
+# collection at build time, and a lookup that asks PokéAPI in the browser. A different
+# problem from S12 (berries, not the party; no function prop, no JavaScript-off check,
+# no Reduce motion check: those are S12's transfer, covered in How it works).
+# Each step folder is the whole Astro project after that demo step (no package.json or
+# astro.config: tools/slides builds it with the Svelte integration).
+# Build the previews after any change:
+#   cd tools/slides && npm run previews -- 340-s12
+# The course site's `npm run sync` turns this into slides.json.
+title: Berry guide, islands
+steps:
+  - step: "00"
+    file: src/pages/berries/index.astro
+    region: file
+    lang: astro
+    page: berries/index.html
+    title: A trainer at the counter
+    look: '"My Pokémon is poisoned. Which berry?" The guide has the answer, but you open every berry to find it. The whole site is HTML, made at build time, with no JavaScript at all.'
+  - step: "01"
+    file: src/components/CurePicker.svelte
+    region: file
+    lang: svelte
+    page: berries/index.html
+    title: A Svelte component for it
+    look: After npx astro add svelte, a component from src/components/. It takes the berries as a prop, and the answer is $derived from the choice. Plain Svelte, as in P3 and P4.
+  - step: "01"
+    file: src/pages/berries/index.astro
+    region: file
+    lang: astro
+    page: berries/index.html
+    show: "#need"
+    title: On the page, with no directive
+    look: The page passes it plain data, worked out at build time. Pick poison in the preview. Nothing happens, and the console is empty. View Source has no <astro-island>.
+  - step: "02"
+    file: src/pages/berries/index.astro
+    region: file
+    lang: astro
+    page: berries/index.html
+    show: "#need"
+    title: client:load wakes it up
+    look: One word. Now pick poison and Pecha appears. Why load and not idle or visible? It's the first thing a trainer reaches for.
+  - step: "03"
+    file: src/components/BerryLookup.svelte
+    region: file
+    lang: svelte
+    page: berries/index.html
+    show: "#berry-name"
+    title: Data only the browser can fetch
+    look: The berry someone types isn't known at build time, so this island asks PokéAPI when they press the button. Where are the loading and error messages, and who hears them?
+  - step: "03"
+    file: src/pages/berries/index.astro
+    region: file
+    lang: astro
+    page: berries/index.html
+    show: "#berry-name"
+    title: client:visible, below the list
+    look: Its script loads only when it scrolls into view (DevTools, Network, JS). Try oran, then a berry that doesn't exist. The heading and line above it are plain HTML, so they're there with JavaScript off.
+  - step: "04"
+    file: src/layouts/Base.astro
+    region: file
+    lang: astro
+    page: berries/index.html
+    title: Calm page changes
+    look: <ClientRouter /> in the layout's head. Click into a berry and back. The page fades instead of flashing, and the cure picker wakes up again on its way back.
