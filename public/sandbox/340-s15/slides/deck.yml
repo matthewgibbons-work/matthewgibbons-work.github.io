@@ -1,0 +1,97 @@
+# Deck 2 of the 340 Dec 7 lecture, "Prompt, build, verify: Pokédex" (plan
+# plans/2026-12-final-week.md B5–B6): verifying what the final prompt built.
+# This is session 13's second deck. It lives in sandbox/340-s15, not 340-s13-verify, because
+# tools/slides only builds 340-sNN ids; the unit page uses data-slides="340-s15".
+# Step 00 is the dight340-pokedex repo at 0d77472 (what the agent made), step 01 at 4e69535
+# (the fix). Only slide markers were added to the code. checks/*.md hold the real command
+# output and results from verification (Dec 4; queue plans/2026-12-final-week-review-340.md).
+# Build the previews after any change:
+#   cd tools/slides && npm run previews -- 340-s15
+title: Verifying it
+steps:
+  - step: "00"
+    file: checks/run.md
+    region: file
+    lang: markdown
+    title: 1. It runs
+    look: Fresh install, tests, build, then the built site under its real base path. Then the live site and the Actions run, here in class.
+  - step: "00"
+    file: checks/criteria.md
+    region: file
+    lang: markdown
+    title: 2. Every criterion, one at a time
+    look: Against PROMPT.md, not against "does it look right". The agent said all thirteen pass. Two are still open, and one tick has a "…" after it.
+  - step: "00"
+    file: src/lib/pokeapi.js
+    region: fetch
+    lang: javascript
+    preview: false
+    focus: "if (!response.ok)"
+    title: "3. Read each file: the fetch"
+    look: Criterion 5. A network failure and a bad status both throw an error that names the URL, so a red build tells you which request broke. What happens to the build if PokéAPI is down?
+  - step: "00"
+    file: src/components/PokemonFilter.svelte
+    region: markup
+    lang: svelte
+    show: "#search"
+    focus: 'role="status"'
+    title: "Read each file: the island"
+    look: The count is on the page from the first render, so a screen reader hears each change. The list comes in as a prop; the island never fetches. Where does focus go when you press Clear?
+  - step: "00"
+    file: checks/tests.md
+    region: file
+    lang: markdown
+    preview: false
+    title: The tests
+    look: npx vitest run, eight green. Green means these eight cases work. Which search would a real fan type that isn't here?
+  - step: "00"
+    file: checks/axe.md
+    region: file
+    lang: markdown
+    page: pokemon/25/index.html
+    show: "meter"
+    title: Accessibility
+    look: axe in the page found nothing. Now the extension on the live site, then the things axe can't check. The meters each have a visible label.
+  - step: "00"
+    file: checks/deps.md
+    region: file
+    lang: markdown
+    preview: false
+    title: Dependencies
+    look: Is every package real, and needed? Four, all named in the prompt, at its versions. The lock file pins the other 231.
+  - step: "00"
+    file: checks/explain.md
+    region: file
+    lang: markdown
+    preview: false
+    title: 4. Ask the agent to explain
+    look: Pick the line you'd least be able to explain and ask. Then check the explanation. We counted the fetches.
+  - step: "00"
+    file: src/lib/filter.js
+    region: file
+    lang: javascript
+    show: "#search"
+    focus: "pokemon.name.toLowerCase().includes(query)"
+    title: "5. Find one real flaw: type farfetch'd"
+    look: Type it in the preview, with the apostrophe your keyboard makes. "Showing 0 of 151". The name uses a curly ’. Criteria 4 and 6 each pass; together they fail, and no test tried it.
+  - step: "01"
+    file: src/lib/filter.js
+    region: file
+    lang: javascript
+    show: "#search"
+    title: The fix, in its own commit
+    look: One small function makes both apostrophes the same before comparing. Try farfetch'd again. The repo's history shows what the agent made, then what we fixed.
+  - step: "01"
+    file: src/lib/filter.test.js
+    region: file
+    lang: javascript
+    preview: false
+    title: And a test that would have caught it
+    look: It fails without the fix and passes with it. Nine green now. The bug you found becomes a case nobody can break again.
+  - step: "01"
+    file: checks/gitignore.md
+    region: file
+    lang: markdown
+    preview: false
+    title: One more, and it's the prompt's fault
+    look: '"Create exactly these" meant no .gitignore. The agent did what it was told. Verifying the output also checks the prompt.'

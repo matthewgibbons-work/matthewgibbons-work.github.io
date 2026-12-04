@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<Layout title="Not found – Pokédex">
+  <div class="nf">
+    <h1>404</h1>
+    <p>This Pokémon fled! The page you were looking for doesn't exist.</p>
+    <a href={`${base}/`}>Back to the Pokédex</a>
+  </div>
+</Layout>
+
+<style>
+  .nf { text-align: center; padding: 4rem 1rem; }
+  h1 { font-size: 4rem; margin: 0; }
+</style>

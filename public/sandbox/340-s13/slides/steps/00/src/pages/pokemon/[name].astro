@@ -1,0 +1,164 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TypeBadge from '../../components/TypeBadge.astro';
+import { getAllPokemon, padId, statTotal, titleCase, TYPE_COLORS, type Pokemon } from '../../lib/pokeapi';
+
+export async function getStaticPaths() {
+  const all = await getAllPokemon();
+  return all.map((pokemon, i) => ({
+    params: { name: pokemon.name },
+    props: { pokemon, prev: all[i - 1] ?? null, next: all[i + 1] ?? null, ids: all.map((p) => p.id) },
+  }));
+}
+
+interface Props { pokemon: Pokemon; prev: Pokemon | null; next: Pokemon | null; ids: number[] }
+const { pokemon: p, prev, next, ids } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const accent = TYPE_COLORS[p.types[0]] ?? '#e3350d';
+const included = new Set(ids);
+const all = await getAllPokemon();
+const byId = new Map(all.map((x) => [x.id, x]));
+const art = (id: number) =>
+  byId.get(id)?.image ??
+  `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
+const MAX_STAT = 255;
+---
+
+<Layout title={`${p.displayName} ${padId(p.id)} – Pokédex`} description={p.flavorText} accent={accent}>
+  <nav class="pager">
+    {prev ? <a href={`${base}/pokemon/${prev.name}/`} rel="prev">← {padId(prev.id)} {prev.displayName}</a> : <span />}
+    {next ? <a href={`${base}/pokemon/${next.name}/`} rel="next">{next.displayName} {padId(next.id)} →</a> : <span />}
+  </nav>
+
+  <article class="hero" style={`--tint:${accent}`}>
+    <div class="art">
+      <img src={p.image} alt={p.displayName} width="400" height="400" />
+    </div>
+    <div class="info">
+      <span class="num">{padId(p.id)}</span>
+      <h1>{p.displayName}</h1>
+      <p class="genus">
+        {p.genus}
+        {p.isLegendary && <span class="tag">Legendary</span>}
+        {p.isMythical && <span class="tag">Mythical</span>}
+      </p>
+      <div class="types">{p.types.map((t) => <TypeBadge type={t} />)}</div>
+      {p.flavorText && <p class="flavor">{p.flavorText}</p>}
+
+      <dl class="facts">
+        <div><dt>Height</dt><dd>{p.height} m</dd></div>
+        <div><dt>Weight</dt><dd>{p.weight} kg</dd></div>
+        {p.habitat && <div><dt>Habitat</dt><dd>{p.habitat}</dd></div>}
+        {p.baseExperience && <div><dt>Base EXP</dt><dd>{p.baseExperience}</dd></div>}
+        <div>
+          <dt>Abilities</dt>
+          <dd>
+            {p.abilities.map((a, i) => (
+              <>
+                {i > 0 && ', '}
+                {a.name}
+                {a.hidden && <small> (hidden)</small>}
+              </>
+            ))}
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </article>
+
+  <section class="panel">
+    <h2>Base stats</h2>
+    <table class="stats">
+      <tbody>
+        {p.stats.map((s) => (
+          <tr>
+            <th scope="row">{s.name}</th>
+            <td class="val">{s.value}</td>
+            <td class="bar-cell">
+              <div class="bar" style={`--pct:${Math.min(100, (s.value / MAX_STAT) * 100)}%; --hue:${Math.min(120, s.value * 0.9)}`} />
+            </td>
+          </tr>
+        ))}
+        <tr class="total">
+          <th scope="row">Total</th>
+          <td class="val">{statTotal(p)}</td>
+          <td />
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  {p.evolutionChain.length > 1 && (
+    <section class="panel">
+      <h2>Evolution</h2>
+      <ol class="evo">
+        {p.evolutionChain.map((stage, i) => (
+          <li class="stage">
+            {stage.map((e) => {
+              const inner = (
+                <>
+                  {i > 0 && <span class="trigger">{e.trigger ?? 'Evolves'}</span>}
+                  <img src={art(e.id)} alt="" width="96" height="96" loading="lazy" />
+                  <span class="evo-name">{byId.get(e.id)?.displayName ?? titleCase(e.name)}</span>
+                  <span class="evo-num">{padId(e.id)}</span>
+                </>
+              );
+              return included.has(e.id) ? (
+                <a class:list={['evo-item', { current: e.id === p.id }]} href={`${base}/pokemon/${e.name}/`}>{inner}</a>
+              ) : (
+                <div class="evo-item">{inner}</div>
+              );
+            })}
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+</Layout>
+
+<style>
+  .pager { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; font-weight: 600; }
+  .pager a { text-decoration: none; color: var(--muted); }
+  .pager a:hover { color: var(--text); }
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2rem; align-items: center;
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 1.5rem; box-shadow: var(--shadow);
+  }
+  @media (max-width: 720px) { .hero { grid-template-columns: 1fr; } }
+  .art {
+    border-radius: 16px; display: grid; place-items: center; aspect-ratio: 1;
+    background: radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--tint) 45%, transparent), transparent 70%);
+  }
+  .art img { width: 90%; height: auto; filter: drop-shadow(0 8px 16px rgb(0 0 0 / 0.2)); }
+  .num { color: var(--muted); font-weight: 700; }
+  h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; }
+  .genus { color: var(--muted); margin: 0.25rem 0 0.75rem; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  .tag { background: #c9a227; color: #fff; font-size: 0.7rem; font-weight: 700; padding: 0.1rem 0.5rem; border-radius: 6px; text-transform: uppercase; }
+  .types { display: flex; gap: 0.4rem; }
+  .flavor { font-size: 1.05rem; margin: 1rem 0; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.75rem; margin: 0; }
+  .facts div { background: var(--bg); border-radius: 10px; padding: 0.5rem 0.75rem; }
+  .facts dt { color: var(--muted); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+  .facts dd { margin: 0; font-weight: 600; }
+  .panel { margin-top: 1.5rem; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 1.25rem 1.5rem; box-shadow: var(--shadow); }
+  .panel h2 { margin: 0 0 1rem; font-size: 1.25rem; }
+  .stats { width: 100%; border-collapse: collapse; }
+  .stats th { text-align: left; width: 6.5rem; color: var(--muted); font-weight: 600; padding: 0.3rem 0; }
+  .stats .val { width: 3rem; font-weight: 700; text-align: right; padding-right: 1rem; font-variant-numeric: tabular-nums; }
+  .bar-cell { width: 100%; }
+  .bar { height: 10px; border-radius: 999px; background: var(--bg); position: relative; overflow: hidden; }
+  .bar::after { content: ''; position: absolute; inset: 0; width: var(--pct); border-radius: inherit; background: hsl(var(--hue) 70% 48%); }
+  .total th, .total .val { border-top: 1px solid var(--border); padding-top: 0.5rem; color: var(--text); }
+  .evo { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: center; padding: 0; margin: 0; list-style: none; }
+  .stage { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+  .evo-item {
+    display: flex; flex-direction: column; align-items: center; min-width: 120px;
+    text-decoration: none; padding: 0.5rem 0.75rem; border-radius: 14px; text-align: center;
+  }
+  a.evo-item:hover { background: var(--bg); }
+  .evo-item.current { background: color-mix(in srgb, var(--accent) 15%, transparent); outline: 2px solid var(--accent); }
+  .trigger { color: var(--muted); font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+  .trigger::before { content: '→ '; }
+  .evo-name { font-weight: 700; }
+  .evo-num { grid-area: num; color: var(--muted); font-size: 0.75rem; }
+</style>

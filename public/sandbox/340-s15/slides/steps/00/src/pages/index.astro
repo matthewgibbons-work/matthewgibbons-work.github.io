@@ -1,0 +1,22 @@
+---
+// The home page: all 151 Pokémon, with a search box and type filter.
+import Base from '../layouts/Base.astro';
+import PokemonFilter from '../components/PokemonFilter.svelte';
+import { getAllPokemon } from '../lib/pokeapi.js';
+
+const allPokemon = await getAllPokemon();
+
+// The list only needs these fields, so the page doesn't carry every stat into the browser.
+const listItems = allPokemon.map((one) => ({
+  id: one.id,
+  number: one.number,
+  name: one.name,
+  types: one.types,
+  artwork: one.artwork,
+}));
+---
+
+<Base title="Pokédex">
+  <h1>All Pokémon</h1>
+  <PokemonFilter client:load pokemon={listItems} />
+</Base>

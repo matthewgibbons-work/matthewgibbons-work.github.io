@@ -1,0 +1,37 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getAllPokemon, TYPE_COLORS, titleCase } from '../../lib/pokeapi';
+
+const all = await getAllPokemon();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const types = Object.keys(TYPE_COLORS)
+  .map((t) => ({ type: t, count: all.filter((p) => p.types.includes(t)).length }))
+  .filter((t) => t.count > 0);
+---
+
+<Layout title="Types – Pokédex">
+  <h1>Browse by type</h1>
+  <ul class="types">
+    {types.map(({ type, count }) => (
+      <li>
+        <a href={`${base}/types/${type}/`} style={`--c:${TYPE_COLORS[type]}`}>
+          <span class="name">{titleCase(type)}</span>
+          <span class="count">{count} Pokémon</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Layout>
+
+<style>
+  h1 { margin-top: 0; }
+  .types { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
+  .types a {
+    display: flex; flex-direction: column; padding: 1.25rem; border-radius: 16px; text-decoration: none; color: #fff;
+    background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 65%, #000));
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.35); box-shadow: var(--shadow); transition: transform 0.15s;
+  }
+  .types a:hover { transform: translateY(-3px); }
+  .name { font-size: 1.3rem; font-weight: 800; }
+  .count { opacity: 0.9; font-size: 0.9rem; }
+</style>

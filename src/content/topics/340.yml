@@ -7,6 +7,7 @@
 # session (the session number, 1–14, from PLAN.md's calendar; Oct 21). The site's
 #   schedule page joins it to the course calendar for dates. Leave it off entries
 #   with no regular session (the Open lab).
+# spark: false (this session has no Spark; Dec 4, as in topics-250.yml). Sessions 13 and 14.
 - name: Onboarding and Spark 1
   session: 1
   summary: Rename your repo and set it up for the new system, with the agent walking you through it.
@@ -62,14 +63,16 @@
   unit: astro-islands
   session: 12
   summary: A Svelte component becomes an island on your practice site, with view transitions.
-- name: Pokédex live build, day 1
-  unit: pokedex-1
+- name: "Prompt, build, verify: Pokédex"
+  unit: pokedex
   session: 13
-  summary: We configure the agent, then build a Pokédex of the first 151 at build time, with a page for each, and deploy it. Then an AGENTS.md and a skill for a project Claude keeps getting wrong.
-- name: Pokédex live build, day 2
-  unit: pokedex-2
+  spark: false
+  summary: How a good prompt for an agent-built project gets written, layer by layer, and how to verify what it builds, on a whole Pokédex made from one prompt.
+- name: What's next
+  unit: whats-next
   session: 14
-  summary: The Pokédex gets a tested search, one Svelte island, an announced result count, and an axe DevTools scan.
+  spark: false
+  summary: No class. A reading page for after the course, with DevTools beyond the basics, the landscape around Svelte and Astro, and where to go next.
   tier: release
 - name: Open lab
   summary: Final help, if you need it.

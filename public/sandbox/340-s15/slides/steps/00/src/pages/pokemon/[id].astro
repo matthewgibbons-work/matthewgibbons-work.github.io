@@ -1,0 +1,134 @@
+---
+// One page per Pokémon: artwork, number, types, size, and base stats.
+import Base from '../../layouts/Base.astro';
+import { getAllPokemon } from '../../lib/pokeapi.js';
+
+// Astro builds one page for each Pokémon returned here, at pokemon/<id>/.
+export async function getStaticPaths() {
+  const allPokemon = await getAllPokemon();
+  return allPokemon.map((pokemon) => ({
+    params: { id: String(pokemon.id) },
+    props: { pokemon },
+  }));
+}
+
+const { pokemon } = Astro.props;
+---
+
+<Base title={pokemon.name}>
+  <article class="pokemon">
+    <img src={pokemon.artwork} alt={pokemon.name} width="300" height="300" />
+
+    <div class="details">
+      <p class="number">{pokemon.number}</p>
+      <h1>{pokemon.name}</h1>
+
+      <h2>Types</h2>
+      <ul class="types">
+        {pokemon.types.map((type) => <li>{type}</li>)}
+      </ul>
+
+      <h2>Size</h2>
+      <dl class="size">
+        <dt>Height</dt>
+        <dd>{pokemon.heightMetres} m</dd>
+        <dt>Weight</dt>
+        <dd>{pokemon.weightKilograms} kg</dd>
+      </dl>
+
+      <h2>Base stats</h2>
+      <ul class="stats">
+        {
+          pokemon.stats.map((stat) => (
+            <li>
+              <label for={`stat-${stat.key}`}>{stat.label}</label>
+              <meter id={`stat-${stat.key}`} min="0" max="255" value={stat.value}>
+                {stat.value}
+              </meter>
+              <span class="stat-value">{stat.value}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .pokemon {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .pokemon > img {
+    flex: 0 1 300px;
+    background: var(--surface);
+    border-radius: 0.5rem;
+  }
+
+  .details {
+    flex: 1 1 16rem;
+    min-width: 0;
+  }
+
+  .number {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  h2 {
+    font-size: 1.125rem;
+    margin: 1.25rem 0 0.5rem;
+  }
+
+  .size {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.25rem 1rem;
+    margin: 0;
+  }
+
+  .size dt {
+    font-weight: 600;
+  }
+
+  .size dd {
+    margin: 0;
+  }
+
+  .stats {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .stats li {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr 2.5rem;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .stats meter {
+    width: 100%;
+  }
+
+  .stat-value {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* On narrow screens, put the stat name on its own line above its meter. */
+  @media (max-width: 30rem) {
+    .stats li {
+      grid-template-columns: 1fr 2.5rem;
+    }
+
+    .stats label {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

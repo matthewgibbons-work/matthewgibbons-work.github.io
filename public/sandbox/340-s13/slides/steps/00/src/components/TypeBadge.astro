@@ -1,0 +1,13 @@
+---
+import { TYPE_COLORS, titleCase } from '../lib/pokeapi';
+interface Props { type: string; link?: boolean }
+const { type, link = true } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const style = `background:${TYPE_COLORS[type] ?? '#888'}`;
+---
+
+{link ? (
+  <a class="type-badge" href={`${base}/types/${type}/`} style={style}>{titleCase(type)}</a>
+) : (
+  <span class="type-badge" style={style}>{titleCase(type)}</span>
+)}

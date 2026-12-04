@@ -1,0 +1,109 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PokemonCard from '../components/PokemonCard.astro';
+import { getAllPokemon, TYPE_COLORS, titleCase } from '../lib/pokeapi';
+
+const all = await getAllPokemon();
+const types = Object.keys(TYPE_COLORS).filter((t) => all.some((p) => p.types.includes(t)));
+---
+
+<Layout title="Pokédex">
+  <section class="intro">
+    <h1>Pokédex</h1>
+    <p>{all.length} Pokémon. Search by name or number, filter by type, and tap a card for details.</p>
+  </section>
+
+  <form class="controls" role="search" onsubmit="return false">
+    <label class="search">
+      <span class="visually-hidden">Search Pokémon</span>
+      <input id="q" type="search" placeholder="Search name or #number…" autocomplete="off" />
+    </label>
+    <label>
+      <span class="visually-hidden">Filter by type</span>
+      <select id="type">
+        <option value="">All types</option>
+        {types.map((t) => <option value={t}>{titleCase(t)}</option>)}
+      </select>
+    </label>
+    <label>
+      <span class="visually-hidden">Sort</span>
+      <select id="sort">
+        <option value="id">Sort: Number</option>
+        <option value="name">Sort: Name</option>
+        <option value="total">Sort: Base stat total</option>
+      </select>
+    </label>
+  </form>
+
+  <p id="count" class="count" aria-live="polite"></p>
+  <ul id="grid" class="grid">
+    {all.map((p, i) => <PokemonCard pokemon={p} eager={i < 12} />)}
+  </ul>
+  <p id="empty" class="empty" hidden>No Pokémon match your search.</p>
+</Layout>
+
+<script>
+  const q = document.getElementById('q') as HTMLInputElement;
+  const typeSel = document.getElementById('type') as HTMLSelectElement;
+  const sortSel = document.getElementById('sort') as HTMLSelectElement;
+  const grid = document.getElementById('grid')!;
+  const count = document.getElementById('count')!;
+  const empty = document.getElementById('empty')!;
+  const cards = Array.from(grid.querySelectorAll<HTMLLIElement>('.card'));
+
+  // Restore state from the URL so filtered views are shareable.
+  const params = new URLSearchParams(location.search);
+  q.value = params.get('q') ?? '';
+  typeSel.value = params.get('type') ?? '';
+  sortSel.value = params.get('sort') ?? 'id';
+
+  function apply() {
+    const term = q.value.trim().toLowerCase().replace(/^#/, '');
+    const type = typeSel.value;
+    let shown = 0;
+    for (const c of cards) {
+      const d = c.dataset;
+      const matchesTerm = !term || d.name!.includes(term) || d.id === String(Number(term));
+      const matchesType = !type || d.types!.split(' ').includes(type);
+      const visible = matchesTerm && matchesType;
+      c.hidden = !visible;
+      if (visible) shown++;
+    }
+    const key = sortSel.value;
+    const sorted = [...cards].sort((a, b) => {
+      if (key === 'name') return a.dataset.name!.localeCompare(b.dataset.name!);
+      if (key === 'total') return Number(b.dataset.total) - Number(a.dataset.total);
+      return Number(a.dataset.id) - Number(b.dataset.id);
+    });
+    grid.append(...sorted);
+    count.textContent = `Showing ${shown} of ${cards.length}`;
+    empty.hidden = shown > 0;
+
+    const next = new URLSearchParams();
+    if (q.value) next.set('q', q.value);
+    if (type) next.set('type', type);
+    if (key !== 'id') next.set('sort', key);
+    const qs = next.toString();
+    history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+  }
+
+  q.addEventListener('input', apply);
+  typeSel.addEventListener('change', apply);
+  sortSel.addEventListener('change', apply);
+  apply();
+</script>
+
+<style>
+  .intro h1 { margin: 0; font-size: 2rem; }
+  .intro p { margin: 0.25rem 0 1rem; color: var(--muted); }
+  .controls { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+  .search { flex: 1 1 240px; }
+  input, select {
+    width: 100%; font: inherit; padding: 0.6rem 0.8rem; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+  }
+  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .count { color: var(--muted); font-size: 0.85rem; margin: 0.25rem 0 1rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1rem; padding: 0; margin: 0; }
+  .empty { text-align: center; color: var(--muted); padding: 3rem 0; }
+</style>

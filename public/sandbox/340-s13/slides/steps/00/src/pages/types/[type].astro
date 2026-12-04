@@ -1,0 +1,31 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PokemonCard from '../../components/PokemonCard.astro';
+import { getAllPokemon, TYPE_COLORS, titleCase } from '../../lib/pokeapi';
+
+export async function getStaticPaths() {
+  const all = await getAllPokemon();
+  return Object.keys(TYPE_COLORS)
+    .map((type) => ({ params: { type }, props: { members: all.filter((p) => p.types.includes(type)) } }))
+    .filter((r) => r.props.members.length > 0);
+}
+
+const { type } = Astro.params;
+const { members } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<Layout title={`${titleCase(type)} type – Pokédex`} accent={TYPE_COLORS[type]}>
+  <a class="back" href={`${base}/types/`}>← All types</a>
+  <h1>{titleCase(type)} <span>· {members.length} Pokémon</span></h1>
+  <ul class="grid">
+    {members.map((p, i) => <PokemonCard pokemon={p} eager={i < 12} />)}
+  </ul>
+</Layout>
+
+<style>
+  .back { color: var(--muted); text-decoration: none; font-weight: 600; }
+  h1 { margin: 0.5rem 0 1.25rem; }
+  h1 span { color: var(--muted); font-weight: 500; font-size: 1.25rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1rem; padding: 0; margin: 0; }
+</style>

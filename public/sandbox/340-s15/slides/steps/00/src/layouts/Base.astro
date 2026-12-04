@@ -1,0 +1,192 @@
+---
+// The shared layout for every page: skip link, header with nav, main content, and footer.
+const { title } = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+const homeUrl = base;
+const isHome = Astro.url.pathname === homeUrl;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === 'Pokédex' ? title : `${title} – Pokédex`}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="site-name" href={homeUrl}>Pokédex</a>
+        <nav aria-label="Main">
+          <ul>
+            <li>
+              <a href={homeUrl} aria-current={isHome ? 'page' : undefined}>All Pokémon</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="wrap" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Pokémon data and artwork from <a href="https://pokeapi.co/">PokéAPI</a>.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --text: #1b1b1f;
+    --muted: #4a4a55;
+    --background: #ffffff;
+    --surface: #f2f3f7;
+    --border: #6b6b78;
+    --accent: #b3261e;
+    --link: #1a4fb5;
+    --focus: #1a4fb5;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--background);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--background);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  a {
+    color: var(--link);
+  }
+
+  /* A thick, high-contrast outline on everything you can reach with the keyboard. */
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -10rem;
+    padding: 0.5rem 1rem;
+    background: var(--background);
+    color: var(--link);
+    z-index: 10;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  .site-header {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .site-header a {
+    color: #ffffff;
+  }
+
+  .site-header :focus-visible {
+    outline-color: #ffffff;
+  }
+
+  .site-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .site-header nav ul {
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-header nav a[aria-current='page'] {
+    font-weight: 700;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+  }
+
+  main {
+    flex: 1;
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+  }
+
+  h1 {
+    margin-top: 0;
+    line-height: 1.2;
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+  }
+
+  /* Type names, shown as small labels on the list and the Pokémon pages. */
+  .types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .types li {
+    padding: 0 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--background);
+    font-size: 0.875rem;
+  }
+</style>

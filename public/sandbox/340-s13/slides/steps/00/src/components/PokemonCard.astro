@@ -1,0 +1,44 @@
+---
+import TypeBadge from './TypeBadge.astro';
+import { TYPE_COLORS, padId, statTotal, type Pokemon } from '../lib/pokeapi';
+interface Props { pokemon: Pokemon; eager?: boolean }
+const { pokemon: p, eager = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const tint = TYPE_COLORS[p.types[0]] ?? '#888';
+---
+
+<li
+  class="card"
+  data-name={p.displayName.toLowerCase()}
+  data-id={p.id}
+  data-types={p.types.join(' ')}
+  data-total={statTotal(p)}
+  style={`--tint:${tint}`}
+>
+  <a href={`${base}/pokemon/${p.name}/`}>
+    <div class="art">
+      <img src={p.image} alt={p.displayName} width="160" height="160" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    </div>
+    <span class="num">{padId(p.id)}</span>
+    <h2>{p.displayName}</h2>
+  </a>
+  <div class="types">{p.types.map((t) => <TypeBadge type={t} />)}</div>
+</li>
+
+<style>
+  .card {
+    list-style: none; background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    box-shadow: var(--shadow); padding: 0.75rem 0.75rem 1rem; text-align: center;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
+  .card a { text-decoration: none; display: block; }
+  .art {
+    aspect-ratio: 1; border-radius: 12px; display: grid; place-items: center;
+    background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--tint) 35%, transparent), transparent 70%);
+  }
+  .art img { width: 85%; height: auto; }
+  .num { display: block; color: var(--muted); font-size: 0.8rem; font-weight: 600; margin-top: 0.25rem; }
+  h2 { font-size: 1.05rem; margin: 0.1rem 0 0.4rem; }
+  .types { display: flex; gap: 0.35rem; justify-content: center; flex-wrap: wrap; }
+</style>

@@ -1,0 +1,11 @@
+---
+// The not-found page, shown for any address that isn't a page on the site, such as pokemon/152/.
+import Base from '../layouts/Base.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Base title="Page not found">
+  <h1>Page not found</h1>
+  <p><a href={base}>See all Pokémon</a></p>
+</Base>
