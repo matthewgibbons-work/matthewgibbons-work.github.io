@@ -51,6 +51,8 @@ Newest first. Each entry says what changed and how to check it worked.
 
 **What's new:** the Sparks after S09 were renumbered (there was no Spark in session 10), so the Dec 9 bridge Spark is now S13. `AGENTS.md` now allows JavaScript only in `sparks/s13-bridge/`. Nothing else changed.
 
+**Since Dec 3:** the bridge Spark is dropped, so `sparks/s13-bridge/` goes unused. Leave it as it is: your final stays HTML and CSS, and the What's next page (Dec 9) has JavaScript to try in the Console instead.
+
 **Check it worked:**
 
 - `.course-kit-version` at the root of your repo holds `2026-11-30`.

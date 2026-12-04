@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minimal Expression</title>
+  <!-- Bungee, the one font on this page, from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <p class="site-name">Minimal Expression</p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="items.html">Four colors</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Minimal Expression</h1>
+    <p class="intro">Saturday-morning pop culture, defined with as little as possible: one clip and one font here, four colors and one font on the next page.</p>
+
+    <section class="clip" aria-labelledby="clip-heading">
+      <div class="clip-player">
+        <h2 id="clip-heading" class="clip-heading">Superman</h2>
+        <p class="credit">The opening narration of Superman (Fleischer Studios, 1941), in the public domain.</p>
+
+        <!-- preload="none" and no autoplay: nothing plays until the visitor presses play -->
+        <audio controls preload="none" src="media/superman-1941.m4a">
+          <a href="media/superman-1941.m4a">Listen to the Superman clip (M4A file)</a>
+        </audio>
+
+        <h3>Transcript</h3>
+        <p class="transcript">In the endless reaches of the universe, there once existed a planet known as Krypton, a planet that burned like a green star in the distant heavens. There, civilization was far advanced, and it brought forth a race of supermen whose mental and physical powers were developed to the absolute peak of human perfection.</p>
+      </div>
+
+      <div class="clip-words">
+        <h3>About the clip</h3>
+        <p>The first Fleischer Superman cartoon opens on a planet about to end, before Superman has even arrived. The narrator's voice already tells you what kind of hero he is.</p>
+
+        <h3>About the font</h3>
+        <p>Bungee, a signage face built for headlines on buildings. Tall, square, and heavy, like the title cards and the Daily Planet's rooftop globe.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built for DIGHT 250 on <time datetime="2026-12-07">Dec 7, 2026</time>, by an AI agent from one prompt.</p>
+  </footer>
+</body>
+</html>

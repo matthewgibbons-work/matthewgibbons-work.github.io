@@ -1,0 +1,92 @@
+# Deck 2 of the 250 Dec 7 lecture, "Prompt, build, verify: Minimal Expression" (plan
+# plans/2026-12-final-week.md B5–B6): verifying what the final prompt built.
+# Step 00 is the dight250-minimal-expression repo at 1a18ac7 (what the agent made), step 01 at
+# a044870 (the fix). Only slide markers were added to the code. checks/*.md hold the real
+# results from verification (Dec 4; queue plans/2026-12-final-week-review-250.md).
+# This is session 13's second deck. It lives in sandbox/250-s15, not 250-s13-verify, because the
+# site's sync only copies sandboxes named <course>-sNN (decks.mjs itself would take any name);
+# the unit page uses data-slides="250-s15". 250 decks need no build.
+title: Verifying it
+steps:
+  - step: "00"
+    file: checks/run.md
+    region: file
+    lang: markdown
+    page: index.html
+    title: 1. It runs
+    look: Nothing to build. Both pages load, the fonts load, the clip plays. Then the live site, here in class.
+  - step: "00"
+    file: checks/criteria.md
+    region: file
+    lang: markdown
+    preview: false
+    title: 2. Every criterion, one at a time
+    look: Against PROMPT.md, not against "does it look right". The agent said all thirteen pass. One fails, one passes with a "…", and one is still to do live.
+  - step: "00"
+    file: index.html
+    region: clip
+    lang: html
+    show: "audio"
+    focus: "<audio"
+    title: "3. Read each file: the clip"
+    look: Criteria 3 and 4. preload="none" and no autoplay, so nothing plays until you press play. The transcript is right after the player, as text anyone can read or search. What does the link inside <audio> do?
+  - step: "00"
+    file: style.css
+    region: cards
+    lang: css
+    page: items.html
+    show: ".cards"
+    focus: "repeat(auto-fit"
+    title: "Read each file: the grid and the card"
+    look: Criteria 8 and 9. auto-fit makes as many columns as fit, with no media query. Each card is a container, so its own width decides where the swatches go.
+  - step: "00"
+    file: style.css
+    region: shows
+    lang: css
+    page: items.html
+    show: ".card-jetsons"
+    title: "Read each file: four colors and a font"
+    look: Criterion 6. Each show is five custom properties on one class. Everything in the card reads them with var(). Change one hex here and the card, its border and its swatch all follow.
+  - step: "00"
+    file: checks/audit.md
+    region: file
+    lang: markdown
+    preview: false
+    title: Validator, axe, 320px, 200%
+    look: The checks you've run on your own pages all term. All clean. Then the one no tool can do for you.
+  - step: "00"
+    file: checks/explain.md
+    region: file
+    lang: markdown
+    preview: false
+    title: 4. Ask the agent to explain
+    look: Pick the line you'd least be able to explain, and ask. Then check the explanation. One sentence of a good answer was wrong.
+  - step: "00"
+    file: checks/widths.md
+    region: file
+    lang: markdown
+    page: items.html
+    title: Passes, but is it what we meant?
+    look: Narrow the preview's window and watch the swatches. Criteria 8 and 9 each pass. Together, the side-by-side layout lives in a 66-pixel band. That's the prompt's gap, not a bug.
+  - step: "00"
+    file: index.html
+    region: clip
+    lang: html
+    show: "audio"
+    focus: "Listen to the Superman clip"
+    title: "5. Find one real flaw: the missing link"
+    look: Criterion 3 says a link shows if the browser can't play the clip. A link inside <audio> only shows in a browser with no player at all. A browser that has one but can't play M4A shows a dead player and nothing else. The agent knew, and left it, because the prompt said "no other words".
+  - step: "01"
+    file: index.html
+    region: clip
+    lang: html
+    show: "audio"
+    title: The fix, in its own commit
+    look: The link moves outside the player, into its own paragraph, so everyone sees it. The repo's history shows what the agent made, then what we fixed.
+  - step: "01"
+    file: checks/fallback.md
+    region: file
+    lang: markdown
+    preview: false
+    title: And a check that would have caught it
+    look: Break the player on purpose, then look for the link. FAIL before the fix, PASS after. Verifying the output also checks the prompt, where two rules met.

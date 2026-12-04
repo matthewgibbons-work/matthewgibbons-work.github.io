@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Four colors and a font | Minimal Expression</title>
+  <!-- One font per show, from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Chewy&family=Creepster&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <p class="site-name">Minimal Expression</p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="items.html" aria-current="page">Four colors</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Four colors and a font</h1>
+    <p class="intro">Three Saturday-morning shows, each defined by four colors and one font. The text on each card uses two of its colors; the other two are shown as swatches.</p>
+
+    <ul class="cards">
+
+      <!-- Show 1 -->
+      <li class="card card-scooby">
+        <div class="card-layout">
+          <div class="card-words">
+            <h2>Scooby-Doo, Where Are You!</h2>
+            <p>A night-time purple and a lime green you'd only find in a haunted house, with the Mystery Machine's orange and teal riding along. Creepster drips like every fake ghost's sheet.</p>
+            <p><strong>Font:</strong> Creepster</p>
+          </div>
+          <ul class="swatches" aria-label="Colors">
+            <li><span class="swatch swatch-bg" aria-hidden="true"></span> <span><strong>Background:</strong> Night purple, #2a1145</span></li>
+            <li><span class="swatch swatch-text" aria-hidden="true"></span> <span><strong>Text:</strong> Slime green, #b8e04a</span></li>
+            <li><span class="swatch swatch-accent-1" aria-hidden="true"></span> <span><strong>Accent 1:</strong> Van orange, #f28c28</span></li>
+            <li><span class="swatch swatch-accent-2" aria-hidden="true"></span> <span><strong>Accent 2:</strong> Van teal, #3fa7a0</span></li>
+          </ul>
+        </div>
+      </li>
+
+      <!-- Show 2 -->
+      <li class="card card-jetsons">
+        <div class="card-layout">
+          <div class="card-words">
+            <h2>The Jetsons</h2>
+            <p>Cream and navy like a 1962 kitchen catalogue, with the orange and turquoise of a sky full of flying cars. Audiowide is the future as the sixties drew it: round, wide, and chrome.</p>
+            <p><strong>Font:</strong> Audiowide</p>
+          </div>
+          <ul class="swatches" aria-label="Colors">
+            <li><span class="swatch swatch-bg" aria-hidden="true"></span> <span><strong>Background:</strong> Kitchen cream, #fff4e0</span></li>
+            <li><span class="swatch swatch-text" aria-hidden="true"></span> <span><strong>Text:</strong> Space navy, #14213d</span></li>
+            <li><span class="swatch swatch-accent-1" aria-hidden="true"></span> <span><strong>Accent 1:</strong> Rocket orange, #ff7f11</span></li>
+            <li><span class="swatch swatch-accent-2" aria-hidden="true"></span> <span><strong>Accent 2:</strong> Orbit turquoise, #2ec4c4</span></li>
+          </ul>
+        </div>
+      </li>
+
+      <!-- Show 3 -->
+      <li class="card card-schoolhouse">
+        <div class="card-layout">
+          <div class="card-words">
+            <h2>Schoolhouse Rock!</h2>
+            <p>School-bus yellow and chalkboard grey, with the red and blue of a seventies poster. Chewy bounces like the songs: three minutes, one lesson, stuck in your head for life.</p>
+            <p><strong>Font:</strong> Chewy</p>
+          </div>
+          <ul class="swatches" aria-label="Colors">
+            <li><span class="swatch swatch-bg" aria-hidden="true"></span> <span><strong>Background:</strong> Bus yellow, #ffd23f</span></li>
+            <li><span class="swatch swatch-text" aria-hidden="true"></span> <span><strong>Text:</strong> Chalkboard, #2b2d42</span></li>
+            <li><span class="swatch swatch-accent-1" aria-hidden="true"></span> <span><strong>Accent 1:</strong> Poster red, #ee4266</span></li>
+            <li><span class="swatch swatch-accent-2" aria-hidden="true"></span> <span><strong>Accent 2:</strong> Poster blue, #1b6ca8</span></li>
+          </ul>
+        </div>
+      </li>
+
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built for DIGHT 250 on <time datetime="2026-12-07">Dec 7, 2026</time>, by an AI agent from one prompt.</p>
+  </footer>
+</body>
+</html>

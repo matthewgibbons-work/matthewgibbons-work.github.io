@@ -1,0 +1,87 @@
+# Deck 1 of the 250 Dec 7 lecture, "Prompt, build, verify: Minimal Expression" (plan
+# plans/2026-12-final-week.md B6). PROMPT.md grows from the naive one-liner to the final
+# prompt, one layer per step. Steps 00 and 06 also hold the real output of the cold runs,
+# copied as the agents left them (00: ~/Desktop/dec7-naive/250, never published; 06: the
+# dight250-minimal-expression repo at commit 1a18ac7, before verification's fix). Steps 01–05
+# have no preview: the middle layers were explained, not run. 250 has one more layer than 340,
+# "The content", because the prompt hands the agent its words.
+# Step 06's PROMPT.md is the repo's PROMPT.md verbatim plus the slide markers (checked by diff).
+# Deck 2, verifying the output, is sandbox/250-s15.
+title: Building the prompt
+steps:
+  - step: "00"
+    file: PROMPT.md
+    region: prompt
+    lang: markdown
+    page: index.html
+    title: The prompt most of us write first
+    look: One line, run cold in Claude Code in an empty folder. We ran this in Claude Code; it works the same pasted into Copilot's agent mode. It came back with a page. It looks calm and minimal. Is it what we needed?
+  - step: "00"
+    file: PROMPT.md
+    region: prompt
+    lang: markdown
+    page: index.html
+    show: "#now"
+    title: It guessed
+    look: It read "define" as a dictionary entry. Every word is invented, from the "senses" to a timeline ending in 2014. No shows, no palettes, no fonts beyond Georgia. It added a JavaScript countdown and a dark mode. axe finds 21 contrast failures in light mode. Every gap is something the one line never said.
+  - step: "01"
+    file: PROMPT.md
+    region: prompt
+    lang: markdown
+    preview: false
+    title: "Goal: who it's for"
+    look: A visitor who should see how much a clip, a palette or a typeface says on its own, and a student in their first web course reading every line. The agent can't guess the audience. "Plain over clever" is a goal too.
+  - step: "02"
+    file: PROMPT.md
+    region: prompt
+    lang: markdown
+    preview: false
+    title: "Constraints: stop it reaching for what it knows"
+    look: HTML and CSS only, relative paths for Pages, one stylesheet, mobile first, exactly four fonts, an accessibility floor. Each line closes a door the naive run walked through, like the countdown script.
+  - step: "03"
+    file: PROMPT.md
+    region: prompt
+    lang: markdown
+    preview: false
+    title: "Files: name them"
+    look: Five files, each with its job, and the two in media/ left alone. You know what you'll be reviewing before it exists. Name every one, even .gitignore, or "exactly these" leaves it out.
+  - step: "04"
+    file: PROMPT.md
+    region: prompt
+    lang: markdown
+    preview: false
+    focus: "## The content"
+    title: "The content: give it the words"
+    look: Every sentence on the site, the three shows, their colors and fonts. The naive run invented all of its words. This one shouldn't invent any. Your words are your job; the agent's job is the code.
+  - step: "05"
+    file: PROMPT.md
+    region: prompt
+    lang: markdown
+    preview: false
+    focus: "## Acceptance criteria"
+    title: "Acceptance criteria: each one a test"
+    look: Thirteen numbered statements you could check without asking anyone. "Looks minimal" isn't one. "style.css has exactly one @media rule" is. Deck 2 checks the build against exactly these.
+  - step: "06"
+    file: PROMPT.md
+    region: prompt
+    lang: markdown
+    preview: false
+    focus: "## Don'ts"
+    title: "Don'ts: agents add things"
+    look: Say what's out. The naive run invented history, added a script and a dark mode. The last line stops it committing, and asks it to say how it checked each criterion.
+  - step: "06"
+    file: PROMPT.md
+    region: prompt
+    lang: markdown
+    page: index.html
+    focus: "## Don'ts"
+    title: What came back
+    look: The final prompt, run cold the same way. Exactly the five files, the words as given, and the transcript on the page. Press play.
+  - step: "06"
+    file: PROMPT.md
+    region: prompt
+    lang: markdown
+    page: items.html
+    focus: "## Don'ts"
+    title: And the second page
+    look: Three cards, four colors and a font each. It says every criterion passes, with two caveats of its own. That's its claim. Deck 2 checks it.

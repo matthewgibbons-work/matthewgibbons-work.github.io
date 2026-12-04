@@ -1,178 +1,97 @@
 ---
-title: "Live build: Minimal Expression"
-description: "We build a small site together that defines pop culture with almost nothing: a clip and a font, then four colors and a font. Responsive styles are the focus, behind five gates."
+title: "Prompt, build, verify: Minimal Expression"
+description: "How a good prompt for an agent-built site gets written, layer by layer, and how to check what comes back: a two-page Minimal Expression site, built from one prompt and verified against it."
 courses: [dight250]
-ready: false # true once the rehearsal build passes (plans/2026-11-live-builds.md, B2)
+ready: false
 session: 13
 date: 2026-12-07
-sticky_assignments: true # experiment 6, kept Nov 13 (PLAN.md, "Experiments")
 ---
 
-# Live build: Minimal Expression
+# Prompt, build, verify: Minimal Expression
 
 <details>
 <summary>Key takeaways</summary>
 
-- **Responsive means each piece adapts, not just the page.** A media query changes the page's layout; a container query lets one card lay itself out by how much room *it* has.
-- **`auto-fit` with `minmax(min(20rem, 100%), 1fr)`** makes as many columns as fit, and never one wider than the screen.
-- **Custom properties per item:** set four colors on a card, and everything inside it uses the variables. One rule, three looks.
-- **Two of the four colors carry the text.** The other two may look great and still fail 4.5:1; check them before you use them for words.
-- **Small steps, each with a gate.** Structure, layout, look, media, ship: a problem found at its own gate takes two minutes to fix.
-- **Today's Spark is yours:** two pop-culture items of your own, the same responsive tools, a different problem.
+- **A one-line prompt gets a guess.** The agent fills every gap with what it knows best, and the result can look calm and finished and still not be what you meant.
+- **A good prompt has layers:** the goal (who it's for), constraints (what it can and can't use), files (named, so the output is predictable), the content (your words, so it invents none), acceptance criteria (each one a check you could run), and don'ts (agents add things).
+- **The acceptance criteria are the verification plan.** Write them so someone else could check each one without asking you.
+- **Verify in order:** it loads; every criterion, one at a time; read each file; ask the agent to explain the line you understand least, then check the explanation; find one real flaw and fix it.
+- **The agent's "all criteria pass" is a claim, not a check.** Read its report: it may tell you what it skipped. The flaw is usually where two rules meet.
+- **Fixes are their own commits,** so the history shows what the agent made and what you changed. Sometimes the flaw is in the prompt.
 
 </details>
 
-Today I build one small site on the projector with Copilot, and you make the calls: what each prompt asks for, whether a gate passes, and what a line does. It's based on **Minimal Expression**, an assignment past DIGHT 250 classes built as their final: define something from pop culture with as little as possible. Ours is smaller, and the part to watch is how it responds to the screen, from a phone to a projector.
+Today is one build in two parts. First, how the prompt for a small site gets written, starting from the line most of us would type. Then, what we did to check the site it built. Both prompts were run before class, cold: a new Claude Code session in an empty folder, with nothing but the prompt. The prompt is plain text, so it works the same pasted into Copilot's agent mode. Nothing was planted. The flaw in part two is the one verification actually found.
 
-## The brief
+The site is based on **Minimal Expression**, an assignment past DIGHT 250 classes built as their final: define something from pop culture with as little as possible. Ours has a sound clip and a font on one page, and three shows, each four colors and a font, on the other.
 
-> **Intent:** Saturday-morning pop culture, defined with as little as possible, for anyone who grew up with it, on whatever screen they have.
->
-> **Pages:** a home page that defines one item with a clip and a font, and a page that defines three items with four colors and a font each. Each says why its choices define the item.
->
-> **Done when:**
->
-> - both pages have landmarks, one `<h1>`, and the same nav, with `aria-current="page"` on the current link;
-> - one shared stylesheet, mobile first: nothing scrolls sideways at 320px, and nothing overlaps at 200% zoom;
-> - the three items are cards in a grid that makes as many columns as fit, and each card puts its swatches beside its words when it has room, and stacks them when it doesn't;
-> - each card's four colors and font are custom properties, and its text meets 4.5:1;
-> - the clip has controls and captions, never plays on its own, and works with the keyboard;
-> - no images (other than the clip) and no tables; the live pages pass the Feedback checks.
+## At a glance
 
-The items are picked already, so we spend the time on the build: *Superman* (1941) on the home page; *Scooby-Doo, Where Are You!*, *The Jetsons*, and *Schoolhouse Rock!* on the second page.
+| Layer or step | What it is | Why |
+| --- | --- | --- |
+| **Goal** | Who the site is for, and what they come away with | The agent can't guess the audience |
+| **Constraints** | HTML and CSS only, relative paths, one stylesheet, four fonts, an accessibility floor | Stops it reaching for what it knows best |
+| **Files** | Every file, named, with its job | The output is predictable, and you know what you'll review |
+| **The content** | Every sentence, the shows, their colors and fonts | Your words are yours; it shouldn't invent any |
+| **Acceptance criteria** | Numbered, checkable statements | This is what verification checks against |
+| **Don'ts** | Content, pages, features, and tools that are out | Agents add things; say what's out |
+| 1. It loads | Both pages, the fonts, the clip, the live site | Nothing else matters if it doesn't |
+| 2. Every criterion | One at a time, against `PROMPT.md` | "Looks right" isn't a check |
+| 3. Read each file | What it does and why it's there, plus the validator and axe | You own what you ship |
+| 4. Ask it to explain | The line you'd least be able to explain, then check the answer | Explanations can be wrong too |
+| 5. One real flaw | Found, fixed in its own commit, with a check | There's always one; finding it is the skill |
 
-## Five gates
+## Building the prompt
 
-We build in five steps. Each ends with a **gate**: a check that has to pass before the next prompt.
-
-<figure class="diagram">
-<svg class="d-wide" viewBox="0 0 640 170" role="img" aria-labelledby="build-wide-title">
-<title id="build-wide-title">Five checkpoints in order, each with the check that gates it. 1 Structure: the validator and landmarks. 2 Layout: 320px, 200% zoom, and a card that stacks when it's narrow. 3 Look: each item's text meets 4.5:1. 4 Media: captions on, and played with the keyboard. 5 Ship: the Feedback checks, and a keyboard pass on the live site.</title>
-<defs><marker id="arrow-wide" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M0,0 L8,4 L0,8 z" /></marker></defs>
-<rect class="d-box" x="10" y="20" width="108" height="56" rx="6" />
-<text x="64" y="44" text-anchor="middle">1</text>
-<text x="64" y="64" text-anchor="middle">Structure</text>
-<line class="d-line" x1="118" y1="48" x2="136" y2="48" marker-end="url(#arrow-wide)" />
-<rect class="d-box" x="139" y="20" width="108" height="56" rx="6" />
-<text x="193" y="44" text-anchor="middle">2</text>
-<text x="193" y="64" text-anchor="middle">Layout</text>
-<line class="d-line" x1="247" y1="48" x2="265" y2="48" marker-end="url(#arrow-wide)" />
-<rect class="d-box" x="268" y="20" width="108" height="56" rx="6" />
-<text x="322" y="44" text-anchor="middle">3</text>
-<text x="322" y="64" text-anchor="middle">Look</text>
-<line class="d-line" x1="376" y1="48" x2="394" y2="48" marker-end="url(#arrow-wide)" />
-<rect class="d-box" x="397" y="20" width="108" height="56" rx="6" />
-<text x="451" y="44" text-anchor="middle">4</text>
-<text x="451" y="64" text-anchor="middle">Media</text>
-<line class="d-line" x1="505" y1="48" x2="523" y2="48" marker-end="url(#arrow-wide)" />
-<rect class="d-key" x="526" y="20" width="108" height="56" rx="6" />
-<text x="580" y="44" text-anchor="middle">5</text>
-<text x="580" y="64" text-anchor="middle">Ship</text>
-<text class="d-muted" x="10" y="104">Gate:</text>
-<text class="d-muted" x="64" y="128" text-anchor="middle">validator,</text>
-<text class="d-muted" x="64" y="148" text-anchor="middle">landmarks</text>
-<text class="d-muted" x="193" y="128" text-anchor="middle">320px, zoom,</text>
-<text class="d-muted" x="193" y="148" text-anchor="middle">a card stacks</text>
-<text class="d-muted" x="322" y="128" text-anchor="middle">4.5:1 on</text>
-<text class="d-muted" x="322" y="148" text-anchor="middle">each card</text>
-<text class="d-muted" x="451" y="128" text-anchor="middle">captions,</text>
-<text class="d-muted" x="451" y="148" text-anchor="middle">keyboard play</text>
-<text class="d-muted" x="580" y="128" text-anchor="middle">Feedback checks,</text>
-<text class="d-muted" x="580" y="148" text-anchor="middle">live keyboard</text>
-</svg>
-<svg class="d-narrow" viewBox="0 0 280 330" role="img" aria-labelledby="build-narrow-title">
-<title id="build-narrow-title">Five checkpoints in order, each with the check that gates it. 1 Structure: the validator and landmarks. 2 Layout: 320px, 200% zoom, and a card that stacks when it's narrow. 3 Look: each item's text meets 4.5:1. 4 Media: captions on, and played with the keyboard. 5 Ship: the Feedback checks, and a keyboard pass on the live site.</title>
-<defs><marker id="arrow-narrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M0,0 L8,4 L0,8 z" /></marker></defs>
-<text class="d-muted" x="140" y="16">Gate</text>
-<rect class="d-box" x="4" y="24" width="120" height="44" rx="6" />
-<text x="64" y="51" text-anchor="middle">1 · Structure</text>
-<text class="d-muted" x="140" y="44">validator,</text>
-<text class="d-muted" x="140" y="62">landmarks</text>
-<line class="d-line" x1="64" y1="68" x2="64" y2="84" marker-end="url(#arrow-narrow)" />
-<rect class="d-box" x="4" y="86" width="120" height="44" rx="6" />
-<text x="64" y="113" text-anchor="middle">2 · Layout</text>
-<text class="d-muted" x="140" y="106">320px, zoom,</text>
-<text class="d-muted" x="140" y="124">a card stacks</text>
-<line class="d-line" x1="64" y1="130" x2="64" y2="146" marker-end="url(#arrow-narrow)" />
-<rect class="d-box" x="4" y="148" width="120" height="44" rx="6" />
-<text x="64" y="175" text-anchor="middle">3 · Look</text>
-<text class="d-muted" x="140" y="168">4.5:1 on</text>
-<text class="d-muted" x="140" y="186">each card</text>
-<line class="d-line" x1="64" y1="192" x2="64" y2="208" marker-end="url(#arrow-narrow)" />
-<rect class="d-box" x="4" y="210" width="120" height="44" rx="6" />
-<text x="64" y="237" text-anchor="middle">4 · Media</text>
-<text class="d-muted" x="140" y="230">captions,</text>
-<text class="d-muted" x="140" y="248">keyboard play</text>
-<line class="d-line" x1="64" y1="254" x2="64" y2="270" marker-end="url(#arrow-narrow)" />
-<rect class="d-key" x="4" y="272" width="120" height="44" rx="6" />
-<text x="64" y="299" text-anchor="middle">5 · Ship</text>
-<text class="d-muted" x="140" y="292">Feedback checks,</text>
-<text class="d-muted" x="140" y="310">live keyboard</text>
-</svg>
-<figcaption>Five checkpoints. Each gate has to pass before the next prompt, so problems are found while they're still small.</figcaption>
-</figure>
-
-## Checkpoint 1: structure
-
-```text
-Read the brief I've pasted below. Propose a plan first: the files, and the landmarks and headings on each page. Then create index.html and items.html in minimal-expression/, with the same nav on both, the clip's <figure> on the home page (no CSS yet), and the three items on items.html as a list, each with its name, why its colors and font define it, and its four colors named with their hex codes.
-```
-
-**Gate:** each page has landmarks, one `<h1>`, and `aria-current="page"` on the right link. Upload one page to the [W3C validator](https://validator.w3.org/nu/). Ask: why are the three items a `<ul>`, not three `<div>`s?
-
-## Checkpoint 2: layout
-
-```text
-Add one shared style.css, mobile first: one column as the base. On items.html, make the list a grid with repeat(auto-fit, minmax(min(20rem, 100%), 1fr)). Make each card a container (container-type: inline-size), and with a container query at 34rem put the swatches beside the words. On the home page, one media query at 48em puts the clip and its words side by side. Size the h1 with clamp().
-```
-
-**Gate:**
-
-- The device toolbar at 320px: no sideways scroll on either page. Then 200% zoom.
-- Narrow the window slowly on items.html. When does the grid drop a column, and when does a card stack its swatches? They're different moments: the grid answers to the page, each card to its own width.
-- **Explain this line:** `minmax(min(20rem, 100%), 1fr)`. What goes wrong at 300px without the `min()`?
-
-## Checkpoint 3: look
-
-```text
-Give each card its own four colors as custom properties (--bg, --text, --accent-1, --accent-2) and its font as --font, set on the card's class, with everything inside the card using the variables. Text uses --text on --bg; the accents are only for the border and the swatches. Load the three fonts from Google Fonts with a fallback for each.
-```
-
-**Gate:** check each card's `--text` on `--bg` in [WebAIM's contrast checker](https://webaim.org/resources/contrastchecker/). Then ask: could either accent hold text on its card?
-
-- *Scooby-Doo:* both accents pass on the dark purple, but neither passes on the green. A pair works in one direction only.
-- *The Jetsons:* both accents fail on the cream (2.3:1 and 2.0:1), so they stay as swatches.
-- *Schoolhouse Rock!:* blue on yellow is 3.9:1, fine for a large heading (3:1) and not for body text.
-
-## Checkpoint 4: media
-
-```text
-In the home page's figure, add the clip from media/superman-1941.mp4 with controls, no autoplay, preload="metadata", and the captions from media/superman-1941.vtt as a default English track. Add a download link inside the video for browsers that can't play it, and a figcaption saying where the clip is from.
-```
-
-**Gate:** play it: the captions show. Tab to the player and play and pause it with the keyboard. Ask: why no `autoplay`, even muted?
-
-## Checkpoint 5: ship
-
-Commit in GitHub Desktop ("Minimal Expression, built in class") and push.
-
-**Gate:** the **Feedback checks** Summary for both pages, then Tab through the live site at 320px on a phone. Go down the brief's "done" list, line by line.
-
-## What went wrong, and how we caught it
+<div data-slides="250-s13"><p>The slides need JavaScript. Every step is in the script below.</p></div>
 
 <details>
-<summary>Filled in after class</summary>
+<summary>Deck 1 script</summary>
 
-What went wrong today, and the gate that caught it, go here after class.
+1. **The prompt most of us write first.** `Make me a website that defines Saturday-morning pop culture using minimal design.` We ran it in Claude Code, cold, in an empty folder; it works the same pasted into Copilot's agent mode. It came back with one calm, minimal page.
+2. **It guessed.** It read "define" as a dictionary entry: a pronunciation, four numbered meanings, a schedule, a glossary, and a timeline that ends in 2014. Every word is invented. It names no shows, no palettes, and no fonts beyond Georgia. It added a JavaScript "Off air" countdown and a dark mode. axe finds 21 colour-contrast failures in light mode. None of that is wrong in general; all of it is a guess, because the one line didn't say.
+3. **Goal.** A visitor who should see how much a clip, a palette, or a typeface says about a show on its own, and a student in their first web course who should be able to read every line. "Prefer plain, readable code over clever code" is part of the goal.
+4. **Constraints.** HTML and CSS only: no JavaScript, no build step. Relative paths, because it lives on GitHub Pages. One stylesheet, mobile first. Exactly four Google Fonts. WCAG 2.2 AA.
+5. **Files.** Five, each with its job, and leave the two files in `media/` alone. Name every file the repo needs, even `.gitignore`: an agent told "create exactly these" leaves out anything not listed.
+6. **The content.** Every sentence on the site, the three shows, each color's role, name and hex value, and each font. The naive run invented all of its words; this one shouldn't invent any.
+7. **Acceptance criteria.** Thirteen numbered checks, from "both pages pass the W3C validator" to "`style.css` has exactly one `@media` rule". Each one is something you could test without asking anyone.
+8. **Don'ts.** No extra words, pages, or features; no JavaScript, frameworks, or images; don't touch the media. The last one: don't commit, and say how you checked each criterion.
+9. **What came back.** The final prompt, run cold the same way: exactly the five files, the words as given, and the transcript on the page.
+10. **And the second page.** Three cards, four colors and a font each. Its report says every criterion passes, with two caveats of its own. That's its claim.
+
+</details>
+
+## The project
+
+- **The live site:** [matthewgibbons-work.github.io/dight250-minimal-expression](https://matthewgibbons-work.github.io/dight250-minimal-expression/)
+- **The repo:** [github.com/matthewgibbons-work/dight250-minimal-expression](https://github.com/matthewgibbons-work/dight250-minimal-expression). The [history](https://github.com/matthewgibbons-work/dight250-minimal-expression/commits/main/) has two commits: what the agent made, and the fix verification found.
+- **The prompt:** [`PROMPT.md`](https://github.com/matthewgibbons-work/dight250-minimal-expression/blob/main/PROMPT.md), exactly as the agent got it. It's plain text with nothing specific to one agent.
+
+## Verifying it
+
+<div data-slides="250-s15"><p>The slides need JavaScript. Every step is in the script below.</p></div>
+
+<details>
+<summary>Deck 2 script</summary>
+
+1. **It loads.** Nothing to build: both pages load with no console errors, all four fonts load, and the clip plays (17 seconds). Then the live site.
+2. **Every criterion, one at a time.** Against `PROMPT.md`. The agent said all thirteen pass. We found one that fails (3), one that passes with a "but" (9), and one to finish live (13, the axe DevTools extension).
+3. **Read each file: the clip.** `preload="none"` and no `autoplay`, so nothing plays until you press play. The transcript sits right after the player as text, so anyone can read it, search it, or hear it in a screen reader.
+4. **Read each file: the grid and the card.** `repeat(auto-fit, minmax(min(100%, 20rem), 1fr))` makes as many columns as fit, with no media query. Each card is a container, so its own width decides where its swatches go.
+5. **Read each file: four colors and a font.** Each show is five custom properties on one class, and everything inside the card reads them with `var()`.
+6. **Validator, axe, 320px, 200%.** Both pages: no validator messages, no axe violations, no sideways scrolling. What no tool can tell you: whether Creepster is readable on the small swatch labels.
+7. **Ask the agent to explain.** We asked about the `auto-fit` line. A clear answer, and the right reason for `min(100%, …)`. One sentence was wrong: it said 200% zoom on a laptop makes the page 320px wide. 200% of 1280 is 640; it's 400% that gives 320.
+8. **Passes, but is it what we meant?** The swatches move beside the words only when the page is 630 to 695px wide. Above that, `auto-fit` adds a second column and each card gets narrower. Criteria 8 and 9 each pass; together, you'd almost never see it. That's a gap in the prompt, not a bug.
+9. **Find one real flaw.** Criterion 3: if the browser can't play the clip, a link to the file shows instead. The link was inside `<audio>`, where only a browser with no audio player at all shows it. A browser that has a player but can't play M4A shows a dead player and nothing else. The agent knew, and said so in its report: it read "no other words" as ruling the link out. Two rules met, and it picked one.
+10. **The fix, in its own commit.** The link moves outside the player, into its own paragraph.
+11. **And a check that would have caught it.** In the Console, point the player at a file it can't play, wait for the error, then look for a visible link to the clip. FAIL before the fix, PASS after.
 
 </details>
 
 ## Links
 
-- [MDN: Container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries)
-- [MDN: `repeat()` with `auto-fit`](https://developer.mozilla.org/en-US/docs/Web/CSS/repeat)
-- [MDN: `clamp()`](https://developer.mozilla.org/en-US/docs/Web/CSS/clamp)
-- [MDN: Using custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties)
-- [MDN: `<track>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/track)
-- [WebAIM contrast checker](https://webaim.org/resources/contrastchecker/)
-- [*Superman* (1941) at the Internet Archive](https://archive.org/details/max-fleischers-superman-01-the-mad-scientist-1941-hd)
+- The project: the [live site](https://matthewgibbons-work.github.io/dight250-minimal-expression/), the [repo](https://github.com/matthewgibbons-work/dight250-minimal-expression), and its [`PROMPT.md`](https://github.com/matthewgibbons-work/dight250-minimal-expression/blob/main/PROMPT.md)
+- MDN: [`<audio>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/audio), including what its fallback content is for
+- [Understanding WCAG 1.2.1: Audio-only and Video-only](https://www.w3.org/WAI/WCAG22/Understanding/audio-only-and-video-only-prerecorded.html): why an audio clip needs a transcript
+- MDN: [`repeat()` with `auto-fit`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/repeat) and [container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries)
+- [W3C HTML validator](https://validator.w3.org/nu/) and the [axe DevTools browser extension](https://www.deque.com/axe/devtools/), free

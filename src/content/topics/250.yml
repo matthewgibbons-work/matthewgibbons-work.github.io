@@ -64,15 +64,17 @@
   session: 12
   unit: motion-audit
   summary: Audit a page that looks finished, fix what you find, and give it one bit of motion that calms down on request.
-- name: "Live build: Minimal Expression"
+- name: "Prompt, build, verify: Minimal Expression"
   session: 13
   unit: big-build
-  summary: Watch a small site get built, gate by gate, that defines pop culture with a clip, four colors, and a font, and adapts to any screen. Then make your own.
-  tier: release
-- name: Bridge to DIGHT 340
+  spark: false
+  summary: How a good prompt for an agent-built site gets written, layer by layer, and how to verify what it builds, on a small site that defines pop culture with a clip, four colors, and a font.
+- name: What's next
   session: 14
-  unit: bridge-to-340
-  summary: Add a Watched button with your first JavaScript, and check it works from the keyboard.
+  unit: whats-next
+  spark: false
+  summary: No class. A reading page for after the course, with what JavaScript is, a few things to try on your own site tonight, and where to go next.
+  tier: release
 - name: Open lab
   summary: Final help, if you need it.
   tier: release

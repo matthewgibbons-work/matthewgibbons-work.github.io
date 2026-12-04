@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saturday Morning — a definition</title>
+<meta name="description" content="A minimal definition of Saturday-morning pop culture: cartoons, cereal, pajamas, and the few hours that belonged to kids.">
+<style>
+  :root {
+    --paper: #faf8f3;
+    --ink: #1a1a1a;
+    --muted: #8a857c;
+    --rule: #e4e0d6;
+    --accent: #e4572e;
+    --max: 38rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #141414; --ink: #ece9e2; --muted: #8b877f; --rule: #2a2a2a; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif;
+    padding: 0 1.5rem;
+  }
+  main { max-width: var(--max); margin: 0 auto; }
+  .mono {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .75rem; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+
+  /* Header */
+  header { padding: 18vh 0 5rem; }
+  .now { margin-bottom: 2.5rem; }
+  .now::before {
+    content: ""; display: inline-block; width: .5rem; height: .5rem;
+    border-radius: 50%; background: var(--accent); margin-right: .6rem;
+    vertical-align: .05rem;
+  }
+  .now.off::before { background: var(--muted); }
+  h1 {
+    font-weight: 400; font-size: clamp(2.6rem, 9vw, 4.5rem);
+    line-height: 1; letter-spacing: -.02em;
+  }
+  h1 .dot { color: var(--accent); }
+  .pron { margin-top: 1rem; color: var(--muted); font-style: italic; }
+  .pos { font-style: italic; margin-top: .25rem; }
+
+  /* Senses */
+  ol.senses { list-style: none; counter-reset: s; }
+  ol.senses > li {
+    counter-increment: s; position: relative;
+    padding: 0 0 2rem 2.25rem;
+  }
+  ol.senses > li::before {
+    content: counter(s); position: absolute; left: 0; top: .1rem;
+    font: 600 .8rem/1.6 ui-monospace, Menlo, monospace; color: var(--accent);
+  }
+  .eg { display: block; margin-top: .4rem; color: var(--muted); font-style: italic; }
+
+  /* Sections */
+  section { border-top: 1px solid var(--rule); padding: 3.5rem 0; }
+  h2 { margin-bottom: 2rem; }
+
+  /* Schedule */
+  dl.schedule { display: grid; grid-template-columns: 5.5rem 1fr; row-gap: 1.1rem; }
+  dl.schedule dt { padding-top: .2rem; }
+  dl.schedule dd { margin: 0; }
+
+  /* Glossary */
+  dl.gloss dt { font-style: italic; }
+  dl.gloss dd { margin: .15rem 0 1.5rem; }
+  dl.gloss dd:last-child { margin-bottom: 0; }
+
+  /* Timeline */
+  ul.years { list-style: none; }
+  ul.years li {
+    display: grid; grid-template-columns: 5.5rem 1fr;
+    padding: .9rem 0; border-bottom: 1px solid var(--rule);
+  }
+  ul.years li:last-child { border-bottom: 0; }
+  ul.years .mono { padding-top: .2rem; color: var(--ink); }
+
+  /* Ingredients */
+  ul.inventory { list-style: none; columns: 2; column-gap: 2rem; }
+  ul.inventory li { break-inside: avoid; padding: .15rem 0; }
+  ul.inventory li::before { content: "— "; color: var(--muted); }
+
+  blockquote {
+    font-size: 1.35rem; line-height: 1.45; padding: 1rem 0;
+  }
+  blockquote .accent { color: var(--accent); }
+
+  footer { border-top: 1px solid var(--rule); padding: 2.5rem 0 4rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+  @media (max-width: 30rem) {
+    ul.inventory { columns: 1; }
+    dl.schedule, ul.years li { grid-template-columns: 4.5rem 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header>
+    <p class="mono now" id="now">Checking the clock…</p>
+    <h1>Sat·ur·day morn·ing<span class="dot">.</span></h1>
+    <p class="pron">/ˈsadərˌdā ˈmôrniNG/</p>
+    <p class="pos">noun &nbsp;·&nbsp; also <em>attributive</em>, as in <em>Saturday-morning cartoon</em></p>
+  </header>
+
+  <ol class="senses">
+    <li>
+      The hours between waking up and lunch on a Saturday, when the television belonged to children and the adults were still asleep.
+      <span class="eg">“Don’t wake your father — it’s Saturday morning.”</span>
+    </li>
+    <li>
+      A block of animated programming broadcast by television networks to young viewers, typically running from early morning until noon. Flourished in the United States from the mid-1960s to the early 1990s.
+      <span class="eg">“They moved it to Saturday mornings and it became a hit.”</span>
+    </li>
+    <li>
+      The shared culture surrounding sense 2: sugary cereal, toy commercials, pajamas, sitting too close to the screen, and the conviction that the week had been building toward this.
+    </li>
+    <li>
+      <em>fig.</em> Any brief, unsupervised period of pure, unproductive joy.
+      <span class="eg">“Two hours of video games after the deadline — a real Saturday morning.”</span>
+    </li>
+  </ol>
+
+  <section>
+    <h2 class="mono">A typical schedule</h2>
+    <dl class="schedule">
+      <dt class="mono">6:45</dt><dd>Awake before any alarm. A record that will not be matched on a school day.</dd>
+      <dt class="mono">7:00</dt><dd>The first cartoon. Often an older one, a rerun, or a show nobody admits to liking.</dd>
+      <dt class="mono">7:30</dt><dd>Cereal, poured to the brim, eaten on the floor. Milk turns a color not found in nature.</dd>
+      <dt class="mono">8:00</dt><dd>Prime time begins. The good shows. Do not speak.</dd>
+      <dt class="mono">9:30</dt><dd>A commercial break reveals a toy you will think about for the next eleven months.</dd>
+      <dt class="mono">10:30</dt><dd>A short educational interlude, set to a song you will remember forever.</dd>
+      <dt class="mono">11:30</dt><dd>Programming gets older and stranger. Live action. Sports previews. Someone suggests going outside.</dd>
+      <dt class="mono">12:00</dt><dd>Noon. It is over. It is, technically, Saturday afternoon.</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2 class="mono">Glossary</h2>
+    <dl class="gloss">
+      <dt>bumper</dt>
+      <dd>The short animated sting before or after a commercial break. “We’ll be right back.”</dd>
+      <dt>fall preview</dt>
+      <dd>A prime-time special each September announcing the new season of Saturday-morning shows. Treated as a holiday.</dd>
+      <dt>PSA</dt>
+      <dd>Public service announcement. A brief, earnest lesson about brushing teeth, crossing streets, or eating a balanced breakfast — immediately followed by a cereal ad.</dd>
+      <dt>the prize</dt>
+      <dd>A small plastic object buried at the bottom of a cereal box. Justification for opening a new box early.</dd>
+      <dt>test pattern</dt>
+      <dd>What you saw if you woke up too early. A lesson in patience.</dd>
+      <dt>tie-in</dt>
+      <dd>A show and a toy line made for each other. Which came first was never entirely clear.</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2 class="mono">Inventory</h2>
+    <ul class="inventory">
+      <li>Pajamas, footed</li>
+      <li>One bowl, oversized</li>
+      <li>Cereal, frosted</li>
+      <li>Milk, whole</li>
+      <li>Blanket, couch</li>
+      <li>Carpet, shag</li>
+      <li>Television, wood-paneled</li>
+      <li>Dial, twelve channels</li>
+      <li>Antenna, adjusted</li>
+      <li>Sibling, negotiated with</li>
+      <li>Parents, asleep</li>
+      <li>Homework, ignored</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="mono">Etymology, roughly</h2>
+    <ul class="years">
+      <li><span class="mono">1950s</span><span>Cartoons appear on weekend television, mostly theatrical shorts repackaged for the small screen.</span></li>
+      <li><span class="mono">1960s</span><span>Networks discover that a dependable young audience is awake early on Saturdays. Original animation fills the block.</span></li>
+      <li><span class="mono">1970s</span><span>Peak format: costumed live-action shows, musical interstitials, and educational shorts between cartoons.</span></li>
+      <li><span class="mono">1980s</span><span>The toy era. Shows and action figures arrive together. Saturday morning becomes a marketplace as much as a lineup.</span></li>
+      <li><span class="mono">1990s</span><span>Cable channels run cartoons every day. Weekday after-school blocks compete. Educational rules reshape broadcast schedules.</span></li>
+      <li><span class="mono">2000s</span><span>On-demand viewing arrives. The urgency fades — nothing has to be watched <em>now</em>.</span></li>
+      <li><span class="mono">2014</span><span>The last traditional broadcast block of Saturday-morning cartoons goes off the air in the United States.</span></li>
+      <li><span class="mono">Today</span><span>Survives as a feeling. Occasionally recreated with a bowl of cereal and a streaming queue.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="mono">Usage note</h2>
+    <blockquote>
+      Saturday morning was never really about the cartoons. It was the only time of the week that was entirely <span class="accent">yours</span>.
+    </blockquote>
+  </section>
+
+  <footer>
+    <span class="mono">Saturday Morning</span>
+    <span class="mono">Now back to our regularly scheduled program.</span>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var el = document.getElementById('now');
+    var d = new Date();
+    var day = d.getDay(), hr = d.getHours();
+    if (day === 6 && hr >= 6 && hr < 12) {
+      el.textContent = 'On air — it is Saturday morning';
+      return;
+    }
+    // Hours until next Saturday 6:00 a.m.
+    var next = new Date(d);
+    next.setHours(6, 0, 0, 0);
+    var add = (6 - day + 7) % 7;
+    if (add === 0 && d >= next) add = 7;
+    next.setDate(next.getDate() + add);
+    var hours = Math.ceil((next - d) / 36e5);
+    el.classList.add('off');
+    el.textContent = hours < 48
+      ? 'Off air — ' + hours + ' hours until Saturday morning'
+      : 'Off air — ' + Math.ceil(hours / 24) + ' days until Saturday morning';
+  })();
+</script>
+</body>
+</html>

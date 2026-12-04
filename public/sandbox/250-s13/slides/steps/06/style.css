@@ -1,0 +1,312 @@
+/* ==========================================================
+   Minimal Expression: one stylesheet for both pages.
+   Mobile first: the base styles are for a narrow screen.
+   One media query (at the end) adds a wide layout to the home page.
+   ========================================================== */
+
+
+/* ---------- Page basics: colors, body font, spacing ---------- */
+
+/* Make width and padding add up the way you expect. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  /* The system font stack: each device uses its own built-in font. */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: #1d1d1f;
+  background-color: #fdfcf8;
+}
+
+/* Long words and hex values can wrap instead of pushing the page sideways. */
+h1,
+h2,
+h3,
+p,
+li {
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+}
+
+
+/* ---------- Links and keyboard focus ---------- */
+
+a {
+  color: #0b57a4;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+/* A thick outline shows which link or control has keyboard focus.
+   audio:focus-within keeps the outline on while you tab through
+   the player's own buttons (play, volume, and so on). */
+a:focus-visible,
+audio:focus-visible,
+audio:focus-within {
+  outline: 3px solid #1d1d1f;
+  outline-offset: 3px;
+}
+
+
+/* ---------- Skip link: hidden above the page until it gets focus ---------- */
+
+.skip-link {
+  position: absolute;
+  top: -10rem;
+  left: 1rem;
+  padding: 0.5rem 1rem;
+  color: #ffffff;
+  background-color: #1d1d1f;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+
+/* ---------- Header: site name and navigation ---------- */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 1rem;
+  border-bottom: 2px solid #1d1d1f;
+}
+
+.site-name {
+  margin: 0;
+  font-weight: 700;
+}
+
+.site-header ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The link for the page you are on is bold, with a thick underline. */
+.site-header a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration-thickness: 3px;
+}
+
+
+/* ---------- Main content area ---------- */
+
+main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* clamp(smallest, preferred, largest): the heading grows with the window. */
+h1 {
+  font-size: clamp(2rem, 1.5rem + 3vw, 3.5rem);
+  margin: 1rem 0 0.5rem;
+}
+
+.intro {
+  max-width: 40rem;
+  font-size: 1.25rem;
+}
+
+
+/* ---------- Home page: the clip ---------- */
+
+.clip {
+  display: grid;
+  gap: 1rem 3rem;
+  margin-top: 2rem;
+}
+
+/* Bungee, with a plain sans-serif font as the fallback. */
+.clip-heading {
+  font-family: "Bungee", sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+  margin: 0;
+}
+
+.credit {
+  font-style: italic;
+}
+
+audio {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+}
+
+.transcript {
+  max-width: 40rem;
+}
+
+.clip-words h3:first-child {
+  margin-top: 0;
+}
+
+
+/* ---------- Four colors page: the grid of cards ---------- */
+
+/* auto-fit + minmax: as many columns as fit, each at least 20rem wide.
+   min(100%, 20rem) keeps a card from overflowing a very narrow screen. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+
+/* ---------- One card ---------- */
+
+/* Every color and font in a card comes from these five custom properties.
+   Each show's class (below) sets them. */
+.card {
+  container-type: inline-size;
+  padding: 1.5rem;
+  border: 3px solid var(--text);
+  border-radius: 0.75rem;
+  color: var(--text);
+  background-color: var(--bg);
+  font-family: var(--font);
+}
+
+.card h2 {
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  margin: 0 0 0.75rem;
+}
+
+.card p {
+  margin: 0 0 1rem;
+}
+
+/* Narrow card: words on top, swatches underneath. */
+.card-layout {
+  display: grid;
+  gap: 1rem 2rem;
+}
+
+/* Wide card: the swatches move beside the words. */
+@container (min-width: 34rem) {
+  .card-layout {
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+  }
+}
+
+
+/* ---------- Color swatches inside a card ---------- */
+
+.swatches {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.swatches li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* The square of color. Its name and hex value sit beside it as text. */
+.swatch {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid var(--text);
+  border-radius: 0.25rem;
+}
+
+.swatch-bg {
+  background-color: var(--bg);
+}
+
+.swatch-text {
+  background-color: var(--text);
+}
+
+.swatch-accent-1 {
+  background-color: var(--accent-1);
+}
+
+.swatch-accent-2 {
+  background-color: var(--accent-2);
+}
+
+
+/* ---------- The three shows: four colors and one font each ---------- */
+
+.card-scooby {
+  --bg: #2a1145;
+  --text: #b8e04a;
+  --accent-1: #f28c28;
+  --accent-2: #3fa7a0;
+  --font: "Creepster", sans-serif;
+}
+
+.card-jetsons {
+  --bg: #fff4e0;
+  --text: #14213d;
+  --accent-1: #ff7f11;
+  --accent-2: #2ec4c4;
+  --font: "Audiowide", sans-serif;
+}
+
+.card-schoolhouse {
+  --bg: #ffd23f;
+  --text: #2b2d42;
+  --accent-1: #ee4266;
+  --accent-2: #1b6ca8;
+  --font: "Chewy", sans-serif;
+}
+
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  margin-top: 3rem;
+  padding: 1rem;
+  border-top: 2px solid #1d1d1f;
+}
+
+.site-footer p {
+  max-width: 70rem;
+  margin: 0 auto;
+}
+
+
+/* ---------- Wide screens: the one media query ---------- */
+
+/* On the home page, the clip and its words sit side by side. */
+@media (min-width: 48rem) {
+  .clip {
+    grid-template-columns: 3fr 2fr;
+  }
+}
