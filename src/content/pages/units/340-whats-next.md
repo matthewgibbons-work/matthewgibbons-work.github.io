@@ -2,7 +2,7 @@
 title: "What's next"
 description: "The last lecture, as a page to read: DevTools beyond the basics, the landscape around Svelte and Astro grouped by the question each tool answers, and where to go next."
 courses: [dight340]
-ready: false # Matthew flips it once he has reviewed the queue (plans/2026-12-final-week-review-340.md)
+ready: true # flipped Dec 4 at Matthew's request
 session: 14
 date: 2026-12-09
 ---

@@ -2,7 +2,7 @@
 title: "Prompt, build, verify: Pokédex"
 description: "How a good prompt for an agent-built project gets written, layer by layer, and how to verify what comes back: a whole Pokédex, built from one prompt and checked against it."
 courses: [dight340]
-ready: false # Matthew flips it once he has reviewed the queue (plans/2026-12-final-week-review-340.md)
+ready: true # flipped Dec 4 at Matthew's request
 session: 13
 date: 2026-12-07
 ---
