@@ -2,7 +2,7 @@
 title: "What's next"
 description: "The last lecture, as a page to read: what JavaScript is, three things to try on your own site tonight in the Console, what DIGHT 340 does with it, where to learn next for free, and how to keep your site alive."
 courses: [dight250]
-ready: false
+ready: true # flipped Dec 4 at Matthew's request
 session: 14
 date: 2026-12-09
 ---

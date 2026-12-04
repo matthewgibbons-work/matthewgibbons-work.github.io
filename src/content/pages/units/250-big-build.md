@@ -2,7 +2,7 @@
 title: "Prompt, build, verify: Minimal Expression"
 description: "How a good prompt for an agent-built site gets written, layer by layer, and how to check what comes back: a two-page Minimal Expression site, built from one prompt and verified against it."
 courses: [dight250]
-ready: false
+ready: true # flipped Dec 4 at Matthew's request
 session: 13
 date: 2026-12-07
 ---
