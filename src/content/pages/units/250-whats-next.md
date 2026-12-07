@@ -5,6 +5,7 @@ courses: [dight250]
 ready: true # flipped Dec 4 at Matthew's request
 session: 14
 date: 2026-12-09
+live: 2026-12-07 # published early Dec 7 at Matthew's request, to walk students through it in class
 ---
 
 # What's next

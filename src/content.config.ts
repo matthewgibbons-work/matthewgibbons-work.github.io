@@ -27,6 +27,8 @@ const pages = defineCollection({
       prototype: z.string().regex(/^P\d$/).optional(),
       date: z.coerce.date().optional(),
       released: z.coerce.date().optional(),
+      /** Optional earlier go-live day; overrides `date`/`released` for publishing only (the schedule still uses `date`). Added Dec 7. */
+      live: z.coerce.date().optional(),
       due: z.coerce.date().optional(),
       folder: z.string().optional(),
       /** Unit pages: show the sticky assignment bar (experiment 6, session 7; PLAN.md "Experiments"). */

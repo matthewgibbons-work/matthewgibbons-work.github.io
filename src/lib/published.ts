@@ -1,6 +1,6 @@
 // What's live: the one place the site decides whether a page is published (Oct 19).
 // A page is published when its frontmatter says `ready: true` and its go-live time has
-// passed: 13:00 UTC on its `date` (units, Sparks) or `released` (Prototypes and the Final Project brief), the same
+// passed: 13:00 UTC on its `live` day if set (an early release, Dec 7), else its `date` (units, Sparks) or `released` (Prototypes and the Final Project brief), the same
 // hour as the daily rebuild in deploy.yml (6 am MST, 7 am MDT).
 // Production builds leave unpublished pages out entirely, along with every link to them.
 // `npm run dev` shows everything, so drafts can be checked; each one gets a banner.
@@ -42,7 +42,7 @@ export function pageHref(page: Page): string {
 }
 
 export function goLiveTime(page: Page): Date | undefined {
-  const day = page.data.date ?? page.data.released;
+  const day = page.data.live ?? page.data.date ?? page.data.released;
   if (!day) return undefined;
   const live = new Date(day);
   live.setUTCHours(GO_LIVE_HOUR_UTC, 0, 0, 0);
