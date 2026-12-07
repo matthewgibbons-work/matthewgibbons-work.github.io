@@ -8,7 +8,13 @@
 // scripts/decks.mjs, already highlighted) and replaces the placeholder. Without JavaScript the
 // fallback text stays, and the written demo script below it still has every step.
 //
-// Accessibility: real buttons (Previous, Next, Full screen); the arrow keys step through when
+// Layout (Dec 7): a bar (step count, the Code · Both · Preview view toggle, Previous / Next /
+// Full screen), then a full-width header with the step title and its Look for callout, then
+// code beside preview. The view toggle hides one panel so the other takes the full width; the
+// choice holds across steps until the page reloads, and is disabled on code-only steps.
+//
+// Accessibility: real buttons (Previous, Next, Full screen, and the view toggle with
+// aria-pressed); the arrow keys step through when
 // focus is anywhere in the slides; each change is announced in a polite status line; the code
 // panel is a focusable, labelled region (it scrolls); the preview iframe is titled per step.
 // With prefers-reduced-motion, steps swap without animating.
@@ -66,7 +72,16 @@
     const full = el('button', { type: 'button', 'aria-pressed': 'false' }, 'Full screen');
     buttons.append(prev, next);
     if (root.requestFullscreen) buttons.append(full);
-    bar.append(count, buttons);
+    type Mode = 'code' | 'both' | 'preview';
+    const modeNames: Record<Mode, string> = { code: 'Code only', both: 'Code and preview', preview: 'Preview only' };
+    const views = el('div', { class: 'slides-views', role: 'group', 'aria-label': 'View' });
+    const viewButtons = (['code', 'both', 'preview'] as Mode[]).map((m) => {
+      const button = el('button', { type: 'button', 'aria-pressed': 'false' }, m === 'code' ? 'Code' : m === 'both' ? 'Both' : 'Preview');
+      button.dataset.mode = m;
+      views.append(button);
+      return button;
+    });
+    bar.append(count, views, buttons);
 
     const title = el('p', { class: 'slides-title' });
     const stage = el('div', { class: 'slides-stage' });
@@ -80,12 +95,15 @@
     stage.append(codePanel, view);
     const none = el('p', { class: 'slides-none', hidden: '' }, 'No preview for this step.');
     const look = el('p', { class: 'slides-look' });
+    const head = el('div', { class: 'slides-head' });
+    head.append(title, look);
     const status = el('p', { class: 'visually-hidden', role: 'status' });
-    root.append(bar, title, none, stage, look, status);
+    root.append(bar, head, none, stage, status);
     holder.replaceChildren(root);
 
     const renderer = new MagicMoveRenderer(pre, { duration: 650, stagger: 0 });
     let index = 0;
+    let mode: Mode = 'both';
     let current = steps[0].tokens;
     renderer.replace(current);
 
@@ -159,7 +177,7 @@
       const step = steps[n];
       const before = steps[index];
       const sameRegion = before && before.file === step.file && before.region === step.region;
-      if (n === index || !sameRegion || reduceMotion.matches) {
+      if (n === index || !sameRegion || reduceMotion.matches || codeHidden()) {
         current = step.tokens;
         renderer.replace(current);
       } else {
@@ -184,12 +202,39 @@
         frame.hidden = true;
         none.hidden = false;
       }
-      root.classList.toggle('slides-code-only', !step.preview);
+      applyView();
       prev.disabled = n === 0;
       next.disabled = n === steps.length - 1;
       drawBars(true);
       scrollToTarget(step);
       if (announce) status.textContent = `${label}: ${step.title}. Look for: ${step.look}`;
+    }
+
+    // The view toggle. A step with no preview always shows its code alone; the chosen view
+    // comes back on the next step that has one.
+    function codeHidden() {
+      return mode === 'preview' && !!steps[index].preview;
+    }
+    function applyView() {
+      const hasPreview = !!steps[index].preview;
+      root.classList.toggle('slides-code-only', !hasPreview || mode === 'code');
+      root.classList.toggle('slides-preview-only', hasPreview && mode === 'preview');
+      for (const button of viewButtons) {
+        button.disabled = !hasPreview;
+        button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+      }
+    }
+    for (const button of viewButtons) {
+      button.addEventListener('click', () => {
+        const wasHidden = codeHidden();
+        mode = button.dataset.mode as Mode;
+        applyView();
+        if (wasHidden && !codeHidden()) renderer.replace(current); // settle tokens laid out while hidden
+        drawBars(false);
+        scrollToTarget(steps[index]);
+        if (mode !== 'code') reveal();
+        status.textContent = `View: ${modeNames[mode]}`;
+      });
     }
 
     prev.addEventListener('click', () => index > 0 && show(index - 1, true));
